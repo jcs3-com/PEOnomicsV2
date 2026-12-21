@@ -9,7 +9,7 @@
   const btn = $('emailReport'), note = $('emailNote'), form = $('labForm');
   if (!btn || !note || !form) return;
   const status = msg => { note.textContent = msg; };
-  const OFF = 'Emailed reports (PDF + editable Excel) are being connected. Nothing is sent yet — use Print for now.';
+  const OFF = 'Emailed reports aren’t available right now. You can print this page instead.';
 
   // Public Turnstile site key: from the page meta tag if set, otherwise from
   // /api/report-status (Pages env TURNSTILE_SITE_KEY) so no code change is needed.
@@ -58,7 +58,7 @@
       const j = await res.json().catch(() => ({}));
       window.peoTrack && window.peoTrack('report_requested', { outcome: res.ok && j.ok ? 'accepted' : (j.error || 'error'), state: $('state').value, employees: Number($('employees').value) });
       if (!res.ok || !j.ok) { status(ERR[j.error] || 'Report could not be sent. Nothing was sent.'); return; }
-      status(`Accepted for delivery to ${email}. It usually arrives within a few minutes — check spam if not.`);
+      status(`Accepted for delivery to ${email}. It should arrive in a few minutes. Check your spam folder if it doesn’t.`);
     } catch {
       status('Network error. The report may not have been sent; please try again.');
     } finally {

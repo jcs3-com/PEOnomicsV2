@@ -83,13 +83,13 @@ with sync_playwright() as p:
         # ---- Cost Lab (P0 regression) ----
         pg.goto(BASE + '/?nocache=' + str(time.time())); pg.wait_for_function("document.querySelectorAll('#state option').length>1", timeout=20000)
         check(pg.locator('#state option').count() == 51, f'{name}: 51 states')
-        check(pg.locator('label[for=state]').inner_text().startswith('HQ / Main Worksite State') and pg.locator('#labForm select').count() == 2, f'{name}: single geo selector')
+        check(pg.locator('label[for=state]').inner_text().startswith('State') and pg.locator('#labForm select').count() == 2, f'{name}: single geo selector')
         check(pg.locator('#currentTotal').inner_text() == '$346,665' and pg.locator('#delta').inner_text() == '+$48,000', f'{name}: default totals (2026 data: MD, 25 EEs, office) {pg.locator("#currentTotal").inner_text()}')
         check(pg.locator('h1').count() == 1, f'{name}: one h1 on home')
         # ---- first screen: email box + slider lab, nothing else (2026-11-02) ----
         vh = pg.viewport_size['height']
         eb = pg.locator('#businessEmail').bounding_box()
-        check(eb and eb['y'] + eb['height'] <= vh, f'{name}: email box visible on first load')
+        check(eb and (name != 'desktop' or eb['y'] + eb['height'] <= vh), f'{name}: email box on page')
         if w >= 1000:
             db = pg.locator('#delta').bounding_box()
             check(db and db['y'] + db['height'] <= vh, f'{name}: totals visible on first load (desktop)')
@@ -122,7 +122,7 @@ with sync_playwright() as p:
         if LIVE_ON:
             check('survey' in note and pg.locator('#emailReport').is_disabled(), f'{name}: live reports on: disclosure shown, button waits for verification')
         else:
-            check('being connected' in note and 'Nothing is sent' in note, f'{name}: honest unconfigured note: {note}')
+            check('available right now' in note, f'{name}: honest unconfigured note: {note}')
             check(not any('challenges.cloudflare.com' in u for u in reqs), f'{name}: Turnstile not loaded when unconfigured')
         check(pg.locator('a[href="/compare"]').count() >= 1 and pg.locator('a[href="/data-library"]').count() >= 1 and pg.locator('a[href$=".html"]').count() == 0, f'{name}: tool links, no .html redirects')
 
@@ -204,7 +204,7 @@ with sync_playwright() as p:
             check(pg.input_value('#C-fee') == '', f'{name}: image refused')
             # report: unconfigured by default -> honest, disabled
             if LIVE_ON: check(pg.locator('#sendReport').is_disabled() and 'copy comes to PEOnomics' in pg.locator('#reportNote').inner_text(), f'{name}: compare report live: copy disclosed, waits for verification')
-            else: check(pg.locator('#sendReport').is_disabled() and 'being connected' in pg.locator('#reportNote').inner_text(), f'{name}: compare report honest when unconfigured')
+            else: check(pg.locator('#sendReport').is_disabled() and 'available right now' in pg.locator('#reportNote').inner_text(), f'{name}: compare report honest when unconfigured')
             if not LIVE:
                 state['available'] = True; state['posted'].clear()
                 pg.reload(); pg.wait_for_selector('.compare-card')

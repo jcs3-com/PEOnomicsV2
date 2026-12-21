@@ -62,19 +62,20 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "DMV Employer Cost Index 2026", "description": "What it costs an employer, in statutory payroll taxes, unemployment insurance, mandated paid leave and minimum wage, to keep one employee on payroll in DC, Maryland and Virginia.", "datePublished": "2026-10-28", "dateModified": "2026-10-28", "author": {"@type": "Organization", "name": "PEOnomics"}, "publisher": {"@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/"}, "mainEntityOfPage": "https://peonomics.com/dmv-employer-cost-index", "about": [{"@type": "AdministrativeArea", "name": "District of Columbia"}, {"@type": "AdministrativeArea", "name": "Maryland"}, {"@type": "AdministrativeArea", "name": "Virginia"}]}, {"@type": "Dataset", "name": "DMV Employer Cost Index 2026", "url": "https://peonomics.com/dmv-employer-cost-index", "description": "Statutory employer costs per employee in DC, Maryland and Virginia for 2026, with enacted 2027 changes: FICA, FUTA, new-employer unemployment insurance, DC Paid Family Leave, Maryland FAMLI, minimum and tipped wages.", "temporalCoverage": "2026/2027", "dateModified": "2026-10-28", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://peonomics.com/data/dmv-index-2026.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://peonomics.com/data/rates-2026.json"}]}]}
 </script>
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
       <li><a href="/compare">Compare quotes</a></li>
       <li><a href="/peo-rankings">PEO rankings</a></li>
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
       <li><a href="/compare">Compare quotes</a></li>
@@ -82,9 +83,9 @@
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>
@@ -93,9 +94,8 @@
   <div class="shell">
 
     <header class="dmv-hero">
-      <div class="eyebrow">DMV Employer Cost Index &middot; 2026 edition &middot; rates reviewed Oct 27, 2026</div>
-      <h1>A minimum-wage hire costs <em>$41,790 a year in DC</em> and $28,854 in Virginia.</h1>
-      <p class="hero-sub">That is a $12,936 gap per full-time employee, before benefits or workers&rsquo; comp. This index tracks every statutory cost an employer pays to keep one person on payroll in the District, Maryland and Virginia: federal payroll taxes, state unemployment insurance, mandated paid leave, and the wage floor itself.</p>
+      <h1>Employer costs in DC, Maryland and Virginia, 2026</h1>
+      <p class="hero-sub">A full-time minimum-wage employee costs $41,790 a year in DC and $28,854 in Virginia. That&rsquo;s a $12,936 difference before benefits and workers&rsquo; comp. This page adds up what the law requires you to pay in each place: minimum wage, payroll taxes, unemployment insurance and paid leave.</p>
       <div class="hero-stats" aria-label="Statutory employer cost as a share of a $60,000 salary, 2026">
         <div class="hero-stat"><span class="num">8.91%</span><small>District of Columbia</small><p>of a $60,000 salary goes to employer taxes and mandated leave</p></div>
         <div class="hero-stat"><span class="num">8.09%</span><small>Maryland</small><p>rising to 8.54% in 2027 when FAMLI contributions begin</p></div>
@@ -105,7 +105,7 @@
 
     <section class="compare-section" aria-labelledby="calc-title">
       <h2 id="calc-title">What one employee costs you</h2>
-      <p class="sec-sub">Enter a salary and headcount. Every figure is a published statutory rate applied to its legal wage base, from the same 2026 dataset as the Cost Lab. Switch to 2027 to apply rules already enacted.</p>
+      <p class="sec-sub">Enter a salary and headcount. Switch to 2027 to see the rules already passed for next year.</p>
       <div class="dmv-calc" id="dmv-calc">
         <div class="dmv-controls">
           <div class="field">
@@ -145,7 +145,7 @@
     </section>
 
     <section class="compare-section" aria-labelledby="floor-title">
-      <h2 id="floor-title">The wage floor, jurisdiction by jurisdiction</h2>
+      <h2 id="floor-title">Minimum wage by location</h2>
       <p class="sec-sub">One full-time employee (2,080 hours) at the local minimum wage in effect today, plus the employer&rsquo;s statutory taxes on that wage. Maryland counties set their own floors, so the state splits into five rates.</p>
       <div class="dmv-legend"><span><span class="dmv-key" style="background:var(--ink)"></span>Wages</span><span><span class="dmv-key" style="background:var(--accent)"></span>Employer taxes and mandated leave</span></div>
       <div class="dmv-bars" aria-hidden="true">
@@ -177,7 +177,7 @@
     </section>
 
     <section class="compare-section" aria-labelledby="tip-title">
-      <h2 id="tip-title">Tipped staff: the restaurant gap</h2>
+      <h2 id="tip-title">Tipped staff</h2>
       <p class="sec-sub">For tipped workers the employer pays a lower cash wage and tips make up the rest of the minimum. The cash wage is the employer&rsquo;s own obligation, and it varies more across the DMV than any other line in this index.</p>
       <div class="compare-scroll">
         <table class="rate-table data-table" id="dmv-tipped"><caption>Tipped cash wage by jurisdiction</caption>
@@ -193,7 +193,7 @@
     </section>
 
     <section class="compare-section" aria-labelledby="next-title">
-      <h2 id="next-title">Already enacted for 2027 and 2028</h2>
+      <h2 id="next-title">Changes in 2027 and 2028</h2>
       <ul class="dmv-timeline">
         <li><time datetime="2027-01-01">Jan 1, 2027 &middot; MD</time><p>Maryland FAMLI contributions begin at 0.90% of wages up to the Social Security wage base. Employers with 15 or more employees pay at least half (0.45%) and may withhold up to the other half from pay. Employers with fewer than 15 owe no employer share but still remit the 0.45% employee share. The first quarterly payment is due April 30, 2027; benefits begin by January 3, 2028. <a href="/maryland-famli-calculator">Calculate your FAMLI cost</a>.</p></li>
         <li><time datetime="2027-01-01">Jan 1, 2027 &middot; Federal</time><p>The Social Security wage base rises from $184,500 to $192,300. Employer cost rises only for employees paid above $184,500.</p></li>
@@ -226,7 +226,7 @@
         <li>Maryland&rsquo;s 2.6% new-employer rate does not apply to new construction employers headquartered outside Maryland. Those firms are assigned the average Maryland construction-industry rate, which is never lower than the new-employer rate.</li>
         <li>FUTA assumes the full 5.4% state credit. No DMV jurisdiction was a credit-reduction state for 2025.</li>
         <li>The 2027 preview applies rules already enacted and holds 2026 unemployment rates, which each state sets for the coming year.</li>
-        <li>Not included: workers&rsquo; compensation premiums (priced by job class and carrier), health and retirement benefits, employee-paid withholding and local business taxes. These sit on top of the statutory floor measured here. The <a href="/#cost-lab">Cost Lab</a> models them.</li>
+        <li>Not included: workers&rsquo; compensation premiums (priced by job class and carrier), health and retirement benefits, employee-paid withholding and local business taxes. These come on top. The <a href="/#cost-lab">Cost calculator</a> models them.</li>
         <li>Full-time means 2,080 paid hours a year.</li>
       </ul>
     </section>
@@ -264,9 +264,9 @@
 </main>
 
 <footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -276,14 +276,14 @@
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>
 
 <script src="/assets/js/dmv-cost-index.js" defer></script>

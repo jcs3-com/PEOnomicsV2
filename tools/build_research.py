@@ -31,6 +31,7 @@ def page(slug, title, desc, h1, lead, body, crumb, ld='Article'):
   <link rel="stylesheet" href="/assets/css/site.css">
   <link rel="stylesheet" href="/assets/css/content.css">
   <link rel="stylesheet" href="/assets/css/research.css">
+  <link rel="stylesheet" href="/assets/css/plain.css">
   <script type="application/ld+json">{j}</script>
   <link rel="canonical" href="https://peonomics.com/{slug}">
 </head>
@@ -38,7 +39,6 @@ def page(slug, title, desc, h1, lead, body, crumb, ld='Article'):
 {nav(active)}
 <main class="research">
   <div class="r-head">
-    <div class="eyebrow">{crumb}</div>
     <h1>{h1}</h1>
     <p class="r-lead">{lead}</p>
   </div>
@@ -62,7 +62,7 @@ rows = [[r['rank'], f"<strong>{E(r['peo'])}</strong><small>{r['plan_state']}</sm
          f"{r['late_2023_pct']:.2f}% / {r['late_2024_pct']:.2f}%", f"<strong>{r['score']:.1f}</strong>"] for r in D['rows']]
 page('peo-rankings', 'PEO rankings 2026: which PEOs keep their clients',
   '29 IRS-certified PEOs ranked on client retention and on-time retirement deposits, from federal filings. Includes regional PEOs, not just national names.',
-  'Which PEOs <em>keep their clients?</em>',
+  'PEO rankings by client retention',
   f'29 IRS-certified PEOs, ranked on what they file with the federal government. We followed {D["clients"]:,} client employers from 2023 to 2024 to see who stayed.',
 f'''  <div class="r-body">
     <ul class="r-points">
@@ -100,7 +100,7 @@ f'''  <div class="r-body">
 # ---------- methodology ----------
 page('methodology', 'How we rank PEOs',
   'The PEOnomics ranking method: IRS certification to qualify, then client retention and on-time retirement deposits from Form 5500 filings.',
-  'How we <em>rank PEOs</em>',
+  'How we rank PEOs',
   'We replaced editorial star ratings in December 2026. Every number in the ranking now comes from a public federal file that you can check.',
 f'''  <div class="r-body">
     <h2>1. Who qualifies</h2>
@@ -128,13 +128,13 @@ f'''  <div class="r-body">
     <h2>Updates and corrections</h2>
     <p>We&rsquo;ll rerun the ranking when the Labor Department has a full set of 2025 filings, likely in late 2027. PEOs can&rsquo;t pay to be ranked or moved. If you find an error, <a href="/contact">send us the filing</a>. We&rsquo;ll fix it and note the change here.</p>
     <p><a href="/peo-rankings">See the rankings</a> &middot; <a href="/data/peo-rankings-2026.csv">Download the data</a></p>
-    <p class="r-note">This page covers rankings only. The Cost Lab&rsquo;s formulas are <a href="/#the-math">on the homepage</a> and its sources are in the <a href="/data-library">data library</a>.</p>
+    <p class="r-note">This page covers rankings only. The cost calculator&rsquo;s formulas are <a href="/#the-math">on the homepage</a> and its sources are in the <a href="/data-library">data library</a>.</p>
   </div>''', 'Methodology')
 
 # ---------- companion study: retention ----------
 page('client-retention', 'Who stays, who leaves: PEO client retention in federal filings',
   'A PEOnomics working paper following 30,715 client employers across 134 PEOs. 88.7% stayed from 2023 to 2024. One in five who left turned up at another PEO.',
-  'Who stays, <em>who leaves</em>',
+  'How many companies stay with their PEO?',
   'What federal filings show about client retention across 134 PEOs. A PEOnomics working paper, version 0.1, December 2026.',
 f'''  <div class="r-body">
     <div class="r-stats">
@@ -179,8 +179,8 @@ f'''  <div class="r-body">
 BLS = 'https://www.bls.gov/news.release/pdf/ecec.pdf'
 page('white-paper', 'The true cost of employment',
   'What an employee really costs beyond salary. Small businesses add about 35 cents to every dollar of wages, before admin time and turnover. A PEOnomics working paper.',
-  'The true cost <em>of employment</em>',
-  'What an employee costs beyond the salary, what can be measured, and what still can&rsquo;t. A PEOnomics working paper, version 0.1, December 2026.',
+  'The true cost of employment',
+  'What an employee costs you beyond salary, using federal data. A PEOnomics working paper, version 0.1, December 2026.',
 f'''  <div class="r-body">
     <div class="r-stats">
       <div><b>35&cent;</b><span>added to each $1 of wages at workplaces with fewer than 50 people</span></div>
@@ -188,19 +188,19 @@ f'''  <div class="r-body">
       <div><b>9&times;</b><span>gap between Nebraska and Nevada in unemployment tax on the same $50,000 job</span></div>
     </div>
     <h2>The question</h2>
-    <p>Ask an owner what an employee costs and you&rsquo;ll often hear the salary. The real figure has four layers, and only the first is on the offer letter.</p>
+    <p>An employee costs more than their salary. This paper sorts the full cost into four parts.</p>
     <ol>
       <li><strong>Pay.</strong> Wages and salary.</li>
       <li><strong>What the law requires.</strong> Social Security, Medicare, unemployment tax and workers&rsquo; compensation.</li>
-      <li><strong>What it takes to compete.</strong> Health insurance, paid leave, retirement, overtime and bonuses.</li>
-      <li><strong>What nobody bills you for.</strong> Time spent on payroll and HR, replacing people who leave, and fixing mistakes.</li>
+      <li><strong>Benefits and extra pay.</strong> Health insurance, paid leave, retirement, overtime and bonuses.</li>
+      <li><strong>Internal costs.</strong> Time spent on payroll and HR, replacing people who leave, and fixing mistakes.</li>
     </ol>
-    <p>Federal data covers the first three well. The fourth is mostly guesswork, and that is the gap we want to fill.</p>
+    <p>Federal data covers the first three well. There is little reliable data on the fourth, so we&rsquo;re running a survey.</p>
     <h2>Finding 1: small employers add 35 cents to each dollar of wages</h2>
     {table(({1,2,3,4}, ['Cost per hour worked', '1&ndash;49 workers', '50&ndash;99', '100&ndash;499', '500 or more']), [['Wages and salaries','$28.03','$30.33','$33.94','$44.24'],['Required by law','$2.99','$3.15','$3.46','$4.41'],['Health and other insurance','$2.35','$3.03','$4.05','$6.55'],['Paid leave','$2.33','$2.74','$3.85','$6.20'],['Overtime and bonuses','$1.24','$1.30','$1.84','$3.69'],['Retirement','$0.88','$1.13','$1.64','$3.24'],['<strong>Total</strong>','<strong>$37.82</strong>','<strong>$41.68</strong>','<strong>$48.79</strong>','<strong>$68.33</strong>'],['<strong>Added to each $1 of wages</strong>','<strong>35&cent;</strong>','<strong>37&cent;</strong>','<strong>44&cent;</strong>','<strong>54&cent;</strong>']])}
     <p class="r-note">Private industry, September 2026, by workplace size. Source: <a href="{BLS}">Bureau of Labor Statistics</a>. Parts may not add up exactly because of rounding.</p>
     <p>The law takes about the same share everywhere, 10 to 11 cents per dollar. Almost all the difference comes from benefits. Small employers spend 8 cents per dollar on insurance, against 15 cents at the largest workplaces.</p>
-    <p>That makes a small company&rsquo;s cost look lower, but it&rsquo;s also what the company is up against when it hires. The mix of industries differs by size too, so size isn&rsquo;t the whole story.</p>
+    <p>Small companies pay less per employee, but they&rsquo;re also hiring against employers who offer more. The mix of industries differs by size too, so size isn&rsquo;t the whole story.</p>
     <h2>Finding 2: the same salary can cost very different amounts</h2>
     <p>Take two people at a company with fewer than 50 employees, both earning $50,000. One takes single health coverage and one takes family coverage. On average the employer pays $7,110 a year for the first and $16,416 for the second. That $9,306 gap is almost a fifth of the salary, and it&rsquo;s decided after the offer is accepted.</p>
     <p class="r-note">Employer share of premiums, private sector, 2025. Source: <a href="{D_HEALTH}">AHRQ Medical Expenditure Panel Survey</a>.</p>
@@ -208,7 +208,7 @@ f'''  <div class="r-body">
     <p>Social Security and Medicare cost an employer $3,825 on a $50,000 salary in every state. Unemployment tax doesn&rsquo;t work that way. For a new employer in 2026, state and federal unemployment tax on that job runs from about $154 in Nebraska to $1,381 in Nevada. The middle state is about $350.</p>
     <p>These taxes stop at a wage cap, so they weigh most on lower-paid jobs. In the middle state, payroll taxes come to 8.8% of a $30,000 salary but 8.0% of a $100,000 one.</p>
     <p class="r-note">New-employer rates. An established company pays its own experience rate. Rates and sources for each state are on our <a href="/states/">state pages</a>.</p>
-    <h2>Finding 4: the fourth layer has no good number</h2>
+    <h2>Finding 4: nobody has a good figure for internal costs</h2>
     <p>The best-known figure for in-house HR and payroll cost comes from a 2011 PwC study sponsored by ADP, which sells payroll services. It covered 279 organizations. We found nothing newer that breaks this out well for small companies, so we leave it out of the total and don&rsquo;t guess.</p>
     <p>That means the 35 cents is a floor. Admin time, turnover and mistakes come on top.</p>
     <h2>What the survey will add</h2>
@@ -222,8 +222,8 @@ f'''  <div class="r-body">
       <li>Starting with December 2026 data, BLS will drop workers&rsquo; compensation from this series. Later totals won&rsquo;t compare directly with these.</li>
       <li>This is a working paper. It hasn&rsquo;t been peer reviewed.</li>
     </ul>
-    <h2>Use it</h2>
-    <p>The <a href="/#cost-lab">Cost Lab</a> runs these layers on your own numbers. Our companion study, <a href="/client-retention">Who stays, who leaves</a>, follows 30,715 companies that outsourced part of this work to a PEO.</p>
+    <h2>Work out your own cost</h2>
+    <p>The <a href="/#cost-lab">cost calculator</a> works this out with your own numbers. Our companion study, <a href="/client-retention">Who stays, who leaves</a>, follows 30,715 companies that outsourced part of this work to a PEO.</p>
     <p class="r-note">Cite as: PEOnomics (2026). <em>The true cost of employment.</em> Working paper 0.1. https://peonomics.com/white-paper</p>
   </div>''', 'White paper &middot; Working draft')
 
@@ -256,7 +256,7 @@ def q(i, x):
     return f'<fieldset data-show="{show}"{" hidden" if show else ""}><legend>{label}</legend><div class="opts">{o}</div></fieldset>'
 page('survey', 'What does an employee really cost?',
   'A three-minute anonymous survey for business owners and managers on the hidden costs of employing people, and on using a PEO.',
-  'What does an employee <em>really cost?</em>',
+  'What does an employee really cost?',
   'Three minutes, anonymous, no email. For owners and managers at U.S. companies, whether or not you&rsquo;ve used a PEO.',
 f'''  <div class="r-body">
     <form id="survey" class="r-form" novalidate>

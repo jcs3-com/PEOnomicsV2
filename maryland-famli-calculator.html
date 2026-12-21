@@ -62,19 +62,20 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Maryland FAMLI calculator", "url": "https://peonomics.com/maryland-famli-calculator", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Calculates Maryland FAMLI employer contributions, employee withholding and the quarterly payment from January 1, 2027, from the published rate, wage cap and 15-employee rule.", "creator": {"@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/"}}, {"@type": "Article", "headline": "Maryland FAMLI calculator 2027", "description": "What Maryland FAMLI costs an employer from January 1, 2027: employer share, employee withholding, quarterly payments and the small-employer rule.", "datePublished": "2026-11-03", "dateModified": "2026-11-03", "author": {"@type": "Organization", "name": "PEOnomics"}, "publisher": {"@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/"}, "mainEntityOfPage": "https://peonomics.com/maryland-famli-calculator", "about": {"@type": "AdministrativeArea", "name": "Maryland"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Who pays Maryland FAMLI?", "acceptedAnswer": {"@type": "Answer", "text": "The total contribution is 0.90% of wages up to the Social Security wage base ($192,300 in 2027). Employers with 15 or more employees pay a 0.45% employer share and may withhold up to the 0.45% employee share from pay. Employers may also pay all or part of the employee share themselves."}}, {"@type": "Question", "name": "Do employers with fewer than 15 employees pay FAMLI?", "acceptedAnswer": {"@type": "Answer", "text": "They owe no employer share, but they still remit the 0.45% employee share for every employee in a position localized in Maryland. Even an employer with one Maryland employee must register."}}, {"@type": "Question", "name": "How are the 15 employees counted?", "acceptedAnswer": {"@type": "Answer", "text": "Count employees inside and outside Maryland; independent contractors do not count. For 2027, size is measured each quarter from the Quarterly Wage and Hour Report. From 2028 it is the average of the previous four quarters."}}, {"@type": "Question", "name": "What is the FAMLI wage cap for 2027?", "acceptedAnswer": {"@type": "Answer", "text": "Contributions apply to wages up to the Social Security wage base, which is $192,300 for 2027. At or above the cap the employer share is $865.35 per employee per year."}}, {"@type": "Question", "name": "When is the first FAMLI payment due?", "acceptedAnswer": {"@type": "Answer", "text": "Contributions and wage and hour reports are filed every quarter. The first payment, for wages paid January 1 to March 31, 2027, is due April 30, 2027."}}, {"@type": "Question", "name": "Can employees opt out of FAMLI?", "acceptedAnswer": {"@type": "Answer", "text": "No. Participation is mandatory for employees working in positions localized in Maryland."}}, {"@type": "Question", "name": "Can my payroll provider or CPA file FAMLI for me?", "acceptedAnswer": {"@type": "Answer", "text": "A third-party agent such as a CPA or payroll, HR or benefits provider cannot register on your behalf. After you register, you can authorize one through a power of attorney to file quarterly reports and contributions."}}]}]}
 </script>
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
       <li><a href="/compare">Compare quotes</a></li>
       <li><a href="/peo-rankings">PEO rankings</a></li>
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
       <li><a href="/compare">Compare quotes</a></li>
@@ -82,9 +83,9 @@
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>
@@ -93,9 +94,8 @@
   <div class="shell">
 
     <header class="famli-hero">
-      <div class="eyebrow">Maryland FAMLI &middot; contributions begin January 1, 2027 &middot; rules reviewed Nov 3, 2026</div>
-      <h1>Maryland FAMLI starts January 1. Here is what it costs <em>your payroll.</em></h1>
-      <p class="hero-sub">Maryland&rsquo;s Family and Medical Leave Insurance program takes 0.90% of wages, up to the Social Security wage base, for every employee working in Maryland. Who pays which half depends on your headcount. Enter yours below; the arithmetic uses only the published rules.</p>
+      <h1>Maryland FAMLI calculator</h1>
+      <p class="hero-sub">Contributions to Maryland&rsquo;s paid leave program begin January 1, 2027. The total is 0.90% of wages, up to the Social Security limit, for each employee working in Maryland. Your share depends on how many people you employ.</p>
       <div class="hero-stats" aria-label="Maryland FAMLI key figures for 2027">
         <div class="hero-stat"><span class="num">0.90%</span><small>Total rate, 2027</small><p>of wages up to $192,300, split 0.45% employer and 0.45% employee</p></div>
         <div class="hero-stat"><span class="num">$865.35</span><small>Employer share at the cap</small><p>per employee per year, for employers with 15 or more employees</p></div>
@@ -215,8 +215,8 @@
     </section>
 
     <div class="panel lab-cta">
-      <div><h3>FAMLI is one line of your employer cost</h3><p>Compare it with DC and Virginia in the DMV Employer Cost Index, or model your whole payroll, with or without a PEO, in the Cost Lab.</p></div>
-      <div class="lab-cta-buttons"><a href="/dmv-employer-cost-index" class="btn-go">DMV Employer Cost Index &rarr;</a> <a href="/?state=MD#cost-lab" class="cta-link">Model Maryland in the Cost Lab</a></div>
+      <div><h3>Your other employer costs</h3><p>Compare it with DC and Virginia in the DMV Employer Cost Index, or model your whole payroll, with or without a PEO, in the cost calculator.</p></div>
+      <div class="lab-cta-buttons"><a href="/dmv-employer-cost-index" class="btn-go">DMV Employer Cost Index</a> <a href="/?state=MD#cost-lab" class="cta-link">Model Maryland in the cost calculator</a></div>
     </div>
 
     <section class="compare-section" aria-labelledby="cite-title">
@@ -241,9 +241,9 @@
 </main>
 
 <footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -253,14 +253,14 @@
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>
 
 <script src="/assets/js/famli-calc.js" defer></script>

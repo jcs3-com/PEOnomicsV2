@@ -20,19 +20,20 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "Dataset", "name": "PEOnomics state employer-cost reference data", "url": "https://peonomics.com/data-library", "description": "Sourced 2026 reference data for all 51 jurisdictions: SUTA wage bases and new-employer rates, BLS wages by industry, AHRQ health costs, workers' comp index. CSV.", "temporalCoverage": "2024/2026", "dateModified": "2026-10-27", "isAccessibleForFree": true, "creator": {"@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/"}, "distribution": [{"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://peonomics.com/data/rates-2026.json"}, {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://peonomics.com/data/benchmarks-2026.json"}]}
 </script>
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
       <li><a href="/compare">Compare quotes</a></li>
       <li><a href="/peo-rankings">PEO rankings</a></li>
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library" class="is-active">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
       <li><a href="/compare">Compare quotes</a></li>
@@ -40,25 +41,24 @@
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library" class="is-active">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>
 
 <main class="section compare-main">
   <div class="shell">
-    <div class="eyebrow">Open reference data</div>
-    <h1>The numbers, <em>dated and sourced.</em></h1>
-    <p class="hero-sub">The reference inputs behind the Cost Lab for all 51 jurisdictions. Every figure carries its year and a link to the government source or published survey it came from. None of them is a particular employer&rsquo;s rate &mdash; they are starting points you can check and correct.</p>
+    <h1>Data library</h1>
+    <p class="hero-sub">The figures behind our cost calculator, for every state and DC, with the year and source of each one. They&rsquo;re averages and starting rates, so your own will differ.</p>
 
     <section class="panel" aria-labelledby="st-title">
       <h2 id="st-title">State reference table</h2>
       <p class="lab-dataset" id="dataVintage">Loading dataset&hellip;</p>
       <div class="field compare-filter"><label for="filterStates">Filter states</label><input id="filterStates" placeholder="Maryland or MD" autocomplete="off"></div>
       <div class="compare-scroll"><table class="rate-table data-table"><caption>State unemployment, wage, health and workers' comp reference values</caption><thead><tr><th scope="col">State</th><th scope="col" class="num">SUTA wage base<br>2026</th><th scope="col" class="num">New-employer SUTA<br>2026</th><th scope="col" class="num">Avg. pay, private<br>2025</th><th scope="col" class="num">Employer health, single<br>&lt;50 / 50+ EEs, 2025</th><th scope="col" class="num">Enrolled<br>2025</th><th scope="col" class="num">WC index / $100<br>2024</th><th scope="col">SUTA source</th></tr></thead><tbody id="stateRows"></tbody></table></div>
-      <div class="compare-actions"><button type="button" class="btn-go" id="dataCsv">Download CSV</button><a class="lab-textlink" href="/states/">State pages &rarr;</a><a class="lab-textlink" href="/data/rates-2026.json">Raw JSON &rarr;</a></div>
+      <div class="compare-actions"><button type="button" class="btn-go" id="dataCsv">Download CSV</button><a class="lab-textlink" href="/states/">State pages</a><a class="lab-textlink" href="/data/rates-2026.json">Raw JSON</a></div>
     </section>
 
     <section class="compare-section" aria-labelledby="wg-title">
@@ -76,20 +76,20 @@
     <section class="compare-section" id="sources" aria-labelledby="src-title">
       <h2 id="src-title">Sources and how each figure is used</h2>
       <ul class="src-list" id="sourceList"><li>Loading&hellip;</li></ul>
-      <p class="sec-sub">Rules we follow: no figure without a source and a year; older editions stay labeled with their own year rather than relabeled; when no publishable figure exists the table shows a dash, not an estimate. The 2025 reference set the Cost Lab used before this release remains available as <a href="/data/rates-2025.json">rates-2025.json (historical)</a>. Corrections: <a href="/contact">tell us through the contact page</a>.</p>
+      <p class="sec-sub">A dash means no figure has been published. Older figures keep their original year. The 2025 reference set the cost calculator used before this release remains available as <a href="/data/rates-2025.json">rates-2025.json (historical)</a>. Corrections: <a href="/contact">tell us through the contact page</a>.</p>
     </section>
 
     <section class="compare-section" aria-labelledby="use-title">
-      <h2 id="use-title">Using these figures responsibly</h2>
-      <p class="sec-sub">SUTA rates depend on each employer&rsquo;s experience and, in some states, surcharges our base-rate figures exclude (the table says which). Workers&rsquo; comp depends on class codes, carrier and loss history; an index is not a rate anyone can buy. Health figures are survey averages for single coverage; family coverage and plan design move cost substantially.</p>
+      <h2 id="use-title">Before you use these figures</h2>
+      <p class="sec-sub">SUTA rates depend on each employer&rsquo;s experience and, in some states, surcharges our base-rate figures exclude (the table says which). Workers&rsquo; comp depends on class codes, carrier and loss history; the index only compares states and isn&rsquo;t a rate you can buy. Health figures are survey averages for single coverage; family coverage and plan design move cost substantially.</p>
     </section>
   </div>
 </main>
 
 <footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -99,14 +99,14 @@
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>
 
 <script src="/assets/js/data-library.js" defer></script>

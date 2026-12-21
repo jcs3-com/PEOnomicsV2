@@ -10,7 +10,7 @@ NAV_LINKS = [
     ('/white-paper', 'White paper'),
     ('/data-library', 'Data library'),
     ('/states/', 'State rates'),
-    ('/peo-pricing-explained', 'Pricing, explained'),
+    ('/peo-pricing-explained', 'PEO pricing'),
 ]
 
 
@@ -21,24 +21,24 @@ def nav(active=''):
         for href, label in NAV_LINKS)
     return f"""<nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
 {items}
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
 {items}
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>"""
 
 
 FOOTER = """<footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -48,14 +48,14 @@ FOOTER = """<footer class="footer">
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>"""
 
 

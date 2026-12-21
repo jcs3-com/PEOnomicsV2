@@ -268,6 +268,7 @@ Not chat history. Not artifacts. When you finish or add work, update this file i
   (`site_chrome.py` + regen); homepage rates link → `/data/rates-2026.json` (served by the site); data library
   "open an issue" → contact page; Dataset JSON-LD `license` (pointed at the repo) removed. AI_GUIDE §0.1 updated.
 
+- **Plain redesign and rewrite of every page (2026-12-21):** see AI_GUIDE §0a. Unsourced claims removed from the pricing, payroll and in-house HR guides.
 - **Rankings, white paper, survey (2026-12-21):** `/peo-rankings` (29 IRS-certified PEOs, Form 5500 retention + late deposits),
   new `/methodology`, `/white-paper` (working paper 0.1), `/survey` → `POST /api/survey` → D1 `peonomics-survey` (binding `SURVEY_DB`,
   production only; anonymous codes + date). Built by `tools/build_research.py`; analysis in `tools/rankings2026/`.

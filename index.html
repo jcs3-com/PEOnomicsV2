@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/cost-lab.css">
 <link rel="canonical" href="https://peonomics.com/">
-<meta property="og:title" content="PEOnomics — PEO pricing, without the pitch">
+<meta property="og:title" content="PEO cost calculator | PEOnomics">
 <meta property="og:description" content="Free employer cost lab: payroll taxes, SUTA, workers' comp, health and PEO fees, itemized. Every assumption editable. No email required.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peonomics.com/">
@@ -18,26 +18,27 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 { "@context": "https://schema.org", "@graph": [
-  { "@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/", "logo": "https://peonomics.com/favicon.svg", "description": "Research on the U.S. PEO market — pricing, structure, and buyer-side economics.", "areaServed": "US" },
+  { "@type": "Organization", "name": "PEOnomics", "url": "https://peonomics.com/", "logo": "https://peonomics.com/favicon.svg", "description": "Tools and research on what it costs to employ people, with and without a PEO.", "areaServed": "US" },
   { "@type": "WebSite", "name": "PEOnomics", "url": "https://peonomics.com/" },
   { "@type": "WebApplication", "name": "PEOnomics Cost Lab", "url": "https://peonomics.com/#cost-lab", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }, "description": "Editable employer-cost comparison: standalone vs. PEO, itemized by payroll tax, SUTA, workers' comp, health, and administration." }
 ] }
 </script>
 <meta name="peonomics-turnstile-site-key" content="">
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
       <li><a href="/compare">Compare quotes</a></li>
       <li><a href="/peo-rankings">PEO rankings</a></li>
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
       <li><a href="/compare">Compare quotes</a></li>
@@ -45,31 +46,24 @@
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>
 
 <header class="hero home-hero" id="cost-lab" aria-labelledby="home-title">
   <div class="home-intro">
-    <div class="eyebrow">PEO cost intelligence</div>
-    <h1 id="home-title">PEO pricing,<br><em>without the pitch.</em></h1>
-    <p class="hero-sub">Your employer cost on your own vs. through a PEO &mdash; sourced, itemized, no savings assumed.</p>
-    <form class="quote-box" id="lookupForm" novalidate>
-      <input type="email" id="businessEmail" name="email" placeholder="you@yourcompany.com" autocomplete="email" aria-label="Business email" aria-describedby="lookupStatus lookupNote">
-      <button type="submit" class="btn-go" id="lookupBtn">Prefill my numbers</button>
-    </form>
-    <p class="status-msg home-status" id="lookupStatus" role="status" aria-live="polite"></p>
-    <p class="quote-note" id="lookupNote">Optional. Business domains only &mdash; never sent to a PEO. <a href="#privacy">How it's used</a>.</p>
+        <h1 id="home-title">Compare the cost of employing people with and without a PEO</h1>
+    <p class="hero-sub">A PEO is a company that runs your payroll, benefits and HR as a co-employer, for a fee. Enter a few details to see what you pay now and what that fee would add.</p>
   </div>
 
   <div class="panel home-lab">
     <form class="lab-form home-form" id="labForm" autocomplete="off" novalidate>
       <div class="lab-row">
         <div class="field" data-field="state">
-          <label for="state">HQ / Main Worksite State</label>
+          <label for="state">State</label>
           <select id="state"><option>Loading&hellip;</option></select>
         </div>
         <div class="field" data-field="industry">
@@ -93,14 +87,14 @@
       </div>
       <div class="field slide" data-field="salary">
         <div class="slide-head">
-          <label for="salary">Avg. annual wage ($) <span class="basis basis-bench" id="salaryBasis">Benchmark</span> <button type="button" class="lab-restore" data-restore="salary" hidden>Restore</button></label>
+          <label for="salary">Average salary ($) <span class="basis basis-bench" id="salaryBasis">Benchmark</span> <button type="button" class="lab-restore" data-restore="salary" hidden>Restore</button></label>
           <input type="number" id="salary" value="65000" min="0" step="1000" inputmode="numeric">
         </div>
         <input type="range" class="slider" id="salaryRange" data-for="salary" min="20000" max="300000" step="1000" value="65000" aria-label="Average annual wage">
       </div>
       <div class="field slide" data-field="pepm">
         <div class="slide-head">
-          <label for="pepm">PEO fee ($ / employee / month) <span class="basis basis-user">Your input</span></label>
+          <label for="pepm">PEO fee per employee per month ($) <span class="basis basis-user">Your input</span></label>
           <input type="number" id="pepm" min="0" step="5" inputmode="numeric">
         </div>
         <input type="range" class="slider" id="pepmRange" data-for="pepm" min="0" max="400" step="5" value="150" aria-label="PEO fee per employee per month">
@@ -108,22 +102,29 @@
     </form>
 
     <div class="ledger on-ink home-result" aria-live="polite">
-      <div class="trow"><span class="label">Current total<small id="currentPer"></small></span><span class="amt" id="currentTotal">&mdash;</span></div>
-      <div class="trow"><span class="label">With PEO total<small id="peoPer"></small></span><span class="amt" id="peoTotal">&mdash;</span></div>
-      <div class="trow delta"><span class="label">Difference (PEO &minus; current)<small id="deltaPer"></small></span><span class="amt" id="delta">&mdash;</span></div>
+      <div class="trow"><span class="label">What you pay now, on top of salaries<small id="currentPer"></small></span><span class="amt" id="currentTotal">&mdash;</span></div>
+      <div class="trow"><span class="label">With a PEO<small id="peoPer"></small></span><span class="amt" id="peoTotal">&mdash;</span></div>
+      <div class="trow delta"><span class="label">Difference<small id="deltaPer"></small></span><span class="amt" id="delta">&mdash;</span></div>
       <p class="lab-note" id="deltaNote"></p>
-      <a class="home-more" href="#breakdown">Every line, every source, every assumption &darr;</a>
+      <a class="home-more" href="#breakdown">See and edit each cost</a>
     </div>
   </div>
+      <div class="home-prefill"><label for="businessEmail">Fill this in from your company website</label>
+    <form class="quote-box" id="lookupForm" novalidate>
+      <input type="email" id="businessEmail" name="email" placeholder="you@yourcompany.com" autocomplete="email" aria-describedby="lookupStatus lookupNote">
+      <button type="submit" class="btn-go" id="lookupBtn">Look up my company</button>
+    </form>
+    <p class="status-msg home-status" id="lookupStatus" role="status" aria-live="polite"></p>
+    <p class="quote-note" id="lookupNote">Optional. We use your work email to find your state, industry and size. We don't pass it to PEOs. <a href="#privacy">What we keep</a></p>
+    </div>
 </header>
 
 <section class="section band-raised" id="breakdown" aria-labelledby="lab-title">
   <div class="shell">
     <div class="lab-head">
       <div>
-        <div class="sec-eyebrow">The Cost Lab &mdash; full breakdown</div>
-        <h2 id="lab-title">Every line, sourced.</h2>
-        <p class="sec-sub">Defaults are published reference values. Overwrite any of them; results update as you type.</p>
+                <h2 id="lab-title">Each cost, line by line</h2>
+        <p class="sec-sub">We start with published averages for your state. Replace them with your own figures if you have them.</p>
       </div>
       <p class="lab-dataset" id="datasetLabel"><strong>Model data:</strong> loading&hellip;</p>
     </div>
@@ -162,7 +163,7 @@
         <div class="field" data-field="currentAdmin">
           <label for="currentAdmin">Current internal HR/payroll admin cost ($/yr) <span class="basis basis-user">Your input</span></label>
           <input type="number" id="currentAdmin" value="0" min="0" step="500" inputmode="numeric">
-          <p class="hint"><span id="adminHint">Default $0 &mdash; nothing is assumed.</span> <button type="button" class="lab-restore" id="applyAdminRef" hidden>Use reference</button></p>
+          <p class="hint"><span id="adminHint">Starts at $0.</span> <button type="button" class="lab-restore" id="applyAdminRef" hidden>Use reference</button></p>
         </div>
         <div class="field" data-field="adminAvoided">
           <label for="adminAvoided">Admin cost a PEO would replace ($/yr) <span class="basis basis-user">Your input</span></label>
@@ -171,7 +172,7 @@
         </div>
 
         <details id="peoSide">
-          <summary>PEO-side rates <small>&mdash; optional, from a PEO quote</small></summary>
+          <summary>Rates from a PEO quote <small>(optional)</small></summary>
           <p class="hint lab-details-hint">Leave blank to use the same rate as your current scenario. Enter a value only if a PEO has quoted it.</p>
           <div class="lab-row">
             <div class="field" data-field="peoSuta">
@@ -217,17 +218,17 @@
           <div class="ledger-totals lab-totals">
             <ul class="lab-drivers" id="drivers" aria-label="What drives the difference"></ul>
           </div>
-          <div class="ledger-foot" id="resultFoot"><strong>Read before using:</strong> defaults are published reference values (2026 tax and unemployment rules; 2025 wages and health costs; 2024 workers' comp index), each sourced under its field. They are planning figures &mdash; not your experience rates, not an insurance quote, not a PEO proposal. FICA uses one average wage for everyone. <a href="#the-math">The math &rarr;</a></div>
+          <div class="ledger-foot" id="resultFoot"><strong>Read before using:</strong> defaults are published reference values (2026 tax and unemployment rules; 2025 wages and health costs; 2024 workers' comp index), each sourced under its field. Use them for planning. Your own tax rates and insurance quotes will differ. FICA uses one average wage for everyone. <a href="#the-math">The math</a></div>
         </div>
 
         <div class="panel lab-cta">
           <div>
-            <h3>Take the numbers with you</h3>
-            <p id="emailNote">Emailed reports (PDF + editable Excel) are being connected. Nothing is sent yet &mdash; use Print for now.</p>
+            <h3>Email or print this</h3>
+            <p id="emailNote">You can print this page now.</p>
           </div>
           <div class="lab-cta-buttons">
-            <button type="button" class="btn-go" id="emailReport" disabled aria-describedby="emailNote">Email this to me</button>
-            <button type="button" class="lab-btn-line" id="printReport">Print this view</button>
+            <button type="button" class="btn-go" id="emailReport" disabled aria-describedby="emailNote">Email me a copy</button>
+            <button type="button" class="lab-btn-line" id="printReport">Print</button>
           </div>
         </div>
       </div>
@@ -239,14 +240,13 @@
   <div class="shell r-home">
     <a href="/peo-rankings"><b>Which PEOs keep their clients?</b><span>29 certified PEOs ranked from federal filings</span></a>
     <a href="/white-paper"><b>The true cost of employment</b><span>Our working paper on what an employee costs beyond salary</span></a>
-    <a href="/survey"><b>What does an employee cost you?</b><span>Three-minute anonymous survey</span></a>
+    <a href="/survey"><b>Survey: what does an employee cost you?</b><span>Anonymous, takes three minutes</span></a>
   </div>
 </section>
 
 <section class="section" id="the-math" aria-labelledby="math-title">
   <div class="shell">
-    <div class="sec-eyebrow">The math</div>
-    <h2 id="math-title">Every line, as a formula.</h2>
+        <h2 id="math-title">How we calculate each cost</h2>
     <p class="sec-sub">N = employees, W = average annual wage. One state per model. Defaults come from <a href="/data-library">the PEOnomics 2026 reference data</a> (<a href="/data/rates-2026.json">rates-2026.json</a>, every figure with its source) unless you overwrite them.</p>
     <dl class="lab-math">
       <div><dt>Employer FICA</dt><dd class="mono">N &times; [min(W, SS wage base) &times; 6.2% + W &times; 1.45%]</dd></div>
@@ -263,17 +263,16 @@
 
 <section class="section band-ink" id="privacy">
   <div class="shell lab-privacy">
-    <div class="sec-eyebrow">How information is used</div>
-    <h2>Comparison is the product.</h2>
-    <p>The calculator runs in your browser; your inputs aren't sent anywhere. If you choose the business-email prefill, we record the email, its domain, the company details we found, and the time, in a private log so we can understand how the tool is used. Only the domain &mdash; never the full address &mdash; is used for research.</p>
-    <p>We don't sell or forward that information to PEOs, and using the lab doesn't trigger a sales call. Service providers that host the site and run the research necessarily process the request. A <a href="/privacy">draft privacy notice</a> describes this in more detail; a final policy and retention schedule will be confirmed before emailed reports launch.</p>
+        <h2>What we do with your information</h2>
+    <p>The calculator runs in your browser, so we don't see the numbers you type. If you ask us to email you a copy, we receive those numbers and your address.</p>
+    <p>If you look up your company, we record your email, the company details we found and the time. We search using only the part after the @. We don't sell this information or give it to PEOs. The <a href="/privacy">privacy page</a> has the details.</p>
   </div>
 </section>
 
 <footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -283,14 +282,14 @@
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>
 
 <script src="/assets/js/cost-lab.js" defer></script>

@@ -70,6 +70,7 @@ def head(title, desc, canonical, jsonld):
 <script type="application/ld+json">
 {json.dumps(jsonld, ensure_ascii=False)}
 </script>
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 """
@@ -103,9 +104,8 @@ for ab, s in sorted(R['states'].items(), key=lambda kv: kv[1]['name']):
 </tr>""")
 
 index_body = f"""<main class="section compare-main"><div class="shell">
-  <div class="eyebrow">State reference data &middot; v{META['version']}</div>
-  <h1>Employer costs by state, <em>sourced.</em></h1>
-  <p class="hero-sub">2026 unemployment-insurance wage bases and new-employer rates, average private-sector pay, employer health cost and a workers&rsquo; comp index for all 50 states and DC. Each column shows its year; every state page links its sources. Reviewed {REVIEWED}.</p>
+  <h1>Employer costs by state</h1>
+  <p class="hero-sub">Unemployment tax rates, average pay, health insurance costs and a workers&rsquo; comp index for every state and DC. Choose a state for details and sources. Last checked {REVIEWED}.</p>
   <div class="compare-scroll"><table class="rate-table data-table">
     <caption>State employer-cost reference values</caption>
     <thead><tr><th scope="col">Jurisdiction</th><th scope="col" class="num">SUTA wage base 2026</th><th scope="col" class="num">New-employer SUTA 2026</th><th scope="col" class="num">Avg. pay, private 2025</th><th scope="col" class="num">Employer health, single &lt;50 / 50+ EEs, 2025</th><th scope="col" class="num">WC index / $100, 2024</th></tr></thead>
@@ -179,9 +179,8 @@ for ab, s in R['states'].items():
                      f"Employers with fewer than {fm['smallEmployerThreshold']} employees owe no employer share but still remit the employee share. "
                      f"<a href=\"/maryland-famli-calculator\">Run your payroll in the FAMLI calculator</a>.</p>")
     body = f"""<main class="section compare-main"><div class="shell">
-  <div class="eyebrow"><a href="/states/">State rates</a> / {esc(name)}</div>
-  <h1>Employer costs in {esc(name)}, <em>2026.</em></h1>
-  <p class="hero-sub">The published reference figures behind any {esc(name)} payroll or PEO cost comparison: unemployment insurance, federal payroll taxes, pay, health cost and workers&rsquo; comp. Each line shows its year and source. Your own experience rate, class codes and plan design will differ.</p>
+  <h1>Employer costs in {esc(name)}, 2026</h1>
+  <p class="hero-sub">Payroll taxes, unemployment insurance, pay, health insurance and workers&rsquo; comp in {esc(name)}. These are averages and new-employer rates, so yours will differ. <a href="/states/">See all states</a></p>
   <div class="compare-scroll"><table class="rate-table data-table">
     <caption>{esc(name)} employer-cost reference values</caption>
     <thead><tr><th scope="col">Item</th><th scope="col" class="num">Value</th><th scope="col">Year</th><th scope="col">Basis</th><th scope="col">Source</th></tr></thead>
@@ -201,8 +200,8 @@ for ab, s in R['states'].items():
     <p class="sec-sub">{a(SRC['qcew'], 'BLS QCEW')} 2025 annual averages, private ownership; includes part-time jobs. &ldquo;partial&rdquo; = BLS suppresses the sector total, averaged from disclosed subsectors.</p>
   </section>
   <div class="panel lab-cta">
-    <div><h3>Run {esc(name)} numbers against your headcount</h3><p>The Cost Lab preloads these defaults for {esc(name)}. Free, no email required, every figure editable.</p></div>
-    <div class="lab-cta-buttons"><a href="/?state={ab}#cost-lab" class="btn-go">Model {ab} in the Cost Lab &rarr;</a></div>
+    <div><h3>Work out your own costs in {esc(name)}</h3><p>The calculator starts with these figures. You can change any of them.</p></div>
+    <div class="lab-cta-buttons"><a href="/?state={ab}#cost-lab" class="btn-go">Open the calculator</a></div>
   </div>
 </div></main>"""
     title = f'{name} Employer Costs 2026: SUTA, Payroll Tax, Health | PEOnomics'

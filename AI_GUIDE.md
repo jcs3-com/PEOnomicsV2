@@ -32,6 +32,16 @@ site in any chat. Read this file *first*, before touching anything.
 
 ---
 
+## 0a. Style (owner direction, 2026-12-21) — overrides older style notes below
+
+`/survey` is the model page. `assets/css/plain.css` loads last and holds the look.
+- One typeface (Hanken Grotesk). Headings are 32/23/18px, upright, one color. No serif, italics or monospace.
+- No labels above headings, no all caps, no pull quotes, no dark panels. Figures sit in tables with pale green bars.
+- Headlines name the page ("Compare PEO quotes"). Never a slogan.
+- Write short, plain sentences to a business owner. No "not X but Y", no dashes for drama, no "structural", "leverage", "honest", "actually".
+- Every number needs a source or a label saying it's an estimate or an example.
+- Say "cost calculator", "quote comparison tool" and "data library", not product names.
+
 ## 1. What this site is
 
 - **Pure static HTML.** Hand-authored pages. **No build step. No `package.json`. No framework.**

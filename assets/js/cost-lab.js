@@ -105,12 +105,12 @@
     if (st.sui_year === 2026) {
       hint('sutaHint', `${st.name} 2026 new-employer rate on a $${st.sui_wage_base.toLocaleString('en-US')} wage base` +
         (comps.length ? ` (includes ${comps.join(', ')})` : '') +
-        (st.sui_rate_by_industry && st.sui_rate_by_industry[ind] ? ` — the ${($('industry').selectedOptions[0]?.textContent || 'industry').toLowerCase()} new-employer rate` : '') +
+        (st.sui_rate_by_industry && st.sui_rate_by_industry[ind] ? `. This is the ${($('industry').selectedOptions[0]?.textContent || 'industry').toLowerCase()} new-employer rate` : '') +
         `. ${st.sui_basis === 'dol_base_rate' ? 'Base rate; state surcharges not included. ' : ''}${st.sui_confidence === 'med' && st.sui_basis === 'state_agency' ? st.sui_note + ' ' : ''}Your experience rate will differ.`,
         { url: st.sui_source.url, label: srcName });
     } else {
       hint('sutaHint', `${st.name} assigns new employers their industry's average rate, so there is no single 2026 figure. ` +
-        `Default is the 2025 reference value on the 2026 $${st.sui_wage_base.toLocaleString('en-US')} wage base — enter the rate on your notice.`,
+        `Default is the 2025 reference value on the 2026 $${st.sui_wage_base.toLocaleString('en-US')} wage base. Use the rate on your own notice if you have it.`,
         { url: st.sui_source.url, label: 'U.S. DOL' });
     }
 
@@ -142,7 +142,7 @@
       hint('enrollmentHint', `${en.value}% of private-sector employees at ${st.name} establishments that offer coverage were enrolled (${BAND_LABEL[en.band]}, 2025). Use your own number if you know it.`, MEPS);
     } else {
       defaults.enrollment = 60; basis.enrollment = 'user';
-      hint('enrollmentHint', 'Share of employees on the employer plan. 60% is illustrative — no reliable state figure.');
+      hint('enrollmentHint', 'Share of employees on the employer plan. 60% is a placeholder because we have no reliable state figure.');
     }
 
     // Average wage: BLS QCEW 2025 average annual pay per job, state × industry
@@ -150,7 +150,7 @@
     if (w && w.value) {
       defaults.salary = w.value; basis.salary = 'bench';
       hint('salaryHint', `${st.name} average annual pay per job, ${w.series}, 2025 (includes part-time jobs)` +
-        (w.method === 'disclosed_subsectors' ? ' — BLS suppresses the sector total, so this averages the disclosed subsectors' : '') + '. Use your payroll if you know it.',
+        (w.method === 'disclosed_subsectors' ? '. BLS doesn’t publish this total, so we averaged the parts it does publish' : '') + '. Use your payroll if you know it.',
         { url: 'https://www.bls.gov/cew/', label: 'BLS QCEW' });
     } else {
       defaults.salary = null; basis.salary = 'user';
@@ -166,8 +166,8 @@
 
   const BASIS = {
     stat: ['basis-stat', 'Statutory', 'Set by law.'],
-    bench: ['basis-bench', 'Benchmark', 'Published reference value — see the source link under the field.'],
-    est: ['basis-est', 'Estimate', 'Partly or wholly a PEOnomics estimate or an older reference value — replace it if you have the real figure.'],
+    bench: ['basis-bench', 'Benchmark', 'Published average. The source is linked under the field.'],
+    est: ['basis-est', 'Estimate', 'Our estimate, or an older figure. Replace it if you have your own.'],
     user: ['basis-user', 'Your input', 'Your number.']
   };
   function currentBasis(k) { return edited.has(k) && String(defaults[k]) !== $(k).value ? 'user' : (basis[k] || 'user'); }
@@ -258,8 +258,8 @@
     $('deltaNote').textContent = Math.abs(r.delta) < 0.5
       ? 'Both scenarios cost the same under these inputs.'
       : r.delta > 0
-        ? `Under these inputs the PEO scenario costs ${abs} more per year. The lab assumes no PEO savings you haven't entered.`
-        : `Under these inputs the PEO scenario costs ${abs} less per year — entirely from the values you entered above.`;
+        ? `With these numbers, a PEO costs ${abs} more a year. That doesn't count anything it might save you. Add savings under each cost below.`
+        : `With the savings you entered, a PEO costs ${abs} less a year.`;
 
     const company = $('company').value.trim();
     $('resultCompany').textContent = company ? company.slice(0, 40) : '';
@@ -277,7 +277,7 @@
       : 'Only spending you would actually stop. Capped at your current admin cost.';
     const ref = adminReferencePepy(R, r.N);
     if (ref && r.N > 0) {
-      $('adminHint').textContent = `Default $0 — nothing is assumed. Reference: ${money(ref.pepy)} per employee/yr for your size (PwC 2011 study, CPI-adjusted${ref.confidence === 'low' ? '; extrapolated estimate' : ''}) = ${money(ref.pepy * r.N)}.`;
+      $('adminHint').textContent = `Starts at $0. For reference: ${money(ref.pepy)} per employee/yr for your size (PwC 2011 study, CPI-adjusted${ref.confidence === 'low' ? '; extrapolated estimate' : ''}) = ${money(ref.pepy * r.N)}.`;
       $('applyAdminRef').hidden = false;
       $('applyAdminRef').dataset.value = String(Math.round(ref.pepy * r.N));
     }
@@ -325,7 +325,7 @@
     const email = $('businessEmail').value.trim().toLowerCase();
     const m = email.match(/^[^\s@]+@([a-z0-9.-]+\.[a-z]{2,})$/);
     if (!m) { status('Enter a full business email address, like you@yourcompany.com.', 'err'); return; }
-    if (PERSONAL.has(m[1])) { status("Use a company address — personal domains (Gmail, Outlook, Yahoo, iCloud…) can't identify a business. The calculator works without it.", 'err'); return; }
+    if (PERSONAL.has(m[1])) { status("Use a company address. Personal domains (Gmail, Outlook, Yahoo, iCloud…) can't identify a business. The calculator works without it.", 'err'); return; }
 
     const btn = $('lookupBtn');
     btn.disabled = true;
@@ -340,11 +340,11 @@
       window.peoTrack && window.peoTrack('lookup_submitted', { outcome: res.ok && d.ok ? (d.stateGuess || d.company ? 'prefilled' : 'no_match') : (d.error || 'error') });
       if (!res.ok || !d.ok) {
         const msg = {
-          business_email_required: "Use a company address — personal or invalid domains can't identify a business.",
-          log_not_configured: 'Company lookup is offline while we finish connecting it. Nothing was recorded. Enter your details — the calculator works the same.',
-          log_unavailable: "The lookup couldn't be recorded, so it didn't run. Enter your details — the calculator works the same.",
+          business_email_required: "Use a company address. Personal or invalid domains can't identify a business.",
+          log_not_configured: 'Company lookup is offline while we finish connecting it. Nothing was recorded. You can still enter your details yourself.',
+          log_unavailable: "The lookup couldn't be recorded, so it didn't run. You can still enter your details yourself.",
           rate_limited: 'Too many lookups from this connection. Try again in a few minutes, or enter details manually.'
-        }[d.error] || 'Lookup is unavailable right now. Enter your details — the calculator works the same.';
+        }[d.error] || 'Lookup is unavailable right now. You can still enter your details yourself.';
         status(msg, 'err');
         return;
       }
@@ -358,10 +358,10 @@
       markFilled(filled);
       draw();
       status(filled.length
-        ? `Prefilled ${filled.map(k => FIELD_LABEL[k]).join(', ')} from public information about ${d.domain}. Check each highlighted field — every one is editable.`
+        ? `Prefilled ${filled.map(k => FIELD_LABEL[k]).join(', ')} from public information about ${d.domain}. Check each highlighted field and correct anything that’s wrong.`
         : `We couldn't find public details for ${d.domain}. Enter them by hand.`, filled.length ? 'ok' : '');
     } catch {
-      status('Lookup is unavailable right now. Enter your details — the calculator works the same.', 'err');
+      status('Lookup is unavailable right now. You can still enter your details yourself.', 'err');
     } finally {
       btn.disabled = false;
     }
@@ -381,7 +381,7 @@
       if (!res.ok) throw new Error('dataset ' + res.status);
       R = await res.json();
     } catch {
-      $('datasetLabel').textContent = 'Rate dataset unavailable — the lab cannot calculate right now. Please reload.';
+      $('datasetLabel').textContent = 'The rates didn’t load, so the calculator can’t run. Please reload the page.';
       return;
     }
     const sel = $('state'); sel.replaceChildren();

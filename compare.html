@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Compare PEO Quotes Side by Side — Free Tool | PEOnomics</title>
+<title>Compare PEO quotes side by side | PEOnomics</title>
 <meta name="description" content="Drop in up to three PEO proposals (PDF, Excel, Word) and compare admin fee, SUTA, workers' comp, health and EPLI on identical terms. Free; read in your browser.">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="/assets/css/cost-lab.css">
 <link rel="stylesheet" href="/assets/css/compare.css">
 <link rel="canonical" href="https://peonomics.com/compare">
-<meta property="og:title" content="Compare PEO Quotes Side by Side — Free Tool | PEOnomics">
+<meta property="og:title" content="Compare PEO quotes side by side | PEOnomics">
 <meta property="og:description" content="Drop in up to three PEO proposals (PDF, Excel, Word) and compare admin fee, SUTA, workers' comp, health and EPLI on identical terms. Free; read in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://peonomics.com/compare">
@@ -20,19 +20,20 @@
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "WebApplication", "name": "PEOnomics Quote Comparator", "url": "https://peonomics.com/compare", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Drop in up to three PEO proposals (PDF, Excel, Word) and compare admin fee, SUTA, workers' comp, health and EPLI on identical terms. Free; read in your browser."}
 </script>
+<link rel="stylesheet" href="/assets/css/plain.css">
 </head>
 <body>
 <nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
+    <a href="/" class="nav-logo">PEOnomics</a>
     <ul class="nav-links">
       <li><a href="/compare" class="is-active">Compare quotes</a></li>
       <li><a href="/peo-rankings">PEO rankings</a></li>
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
-      <li><a href="/#cost-lab" class="nav-cta">Open the Cost Lab</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
+      <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
     </ul>
     <details class="nav-menu"><summary>Menu</summary><ul>
       <li><a href="/compare" class="is-active">Compare quotes</a></li>
@@ -40,18 +41,17 @@
       <li><a href="/white-paper">White paper</a></li>
       <li><a href="/data-library">Data library</a></li>
       <li><a href="/states/">State rates</a></li>
-      <li><a href="/peo-pricing-explained">Pricing, explained</a></li>
+      <li><a href="/peo-pricing-explained">PEO pricing</a></li>
       <li><a href="/survey">Survey</a></li>
-      <li><a href="/#cost-lab">Cost Lab</a></li>
+      <li><a href="/#cost-lab">Cost calculator</a></li>
     </ul></details>
   </div>
 </nav>
 
 <main class="section compare-main">
   <div class="shell">
-    <div class="eyebrow">Quote comparator &middot; no email required</div>
-    <h1>Put every quote on <em>the same page.</em></h1>
-    <p class="hero-sub">PEO proposals put costs in different places. Drop in up to three quotes, or type their numbers, and see first-year and three-year cost on identical terms. No provider recommendations, no assumed savings. Your files are read in your browser and never uploaded.</p>
+    <h1>Compare PEO quotes</h1>
+    <p class="hero-sub">Add up to three quotes to see what each would cost over one year and three years, using the same headcount and payroll. Your files are read in your browser and aren&rsquo;t uploaded.</p>
 
     <section class="panel compare-context" aria-labelledby="ctx-title">
       <h2 id="ctx-title">Common assumptions</h2>
@@ -74,17 +74,17 @@
         <input type="file" id="quoteFiles" class="sr-file" multiple accept=".pdf,.xlsx,.xlsm,.docx,.csv,.tsv,.txt,application/pdf">
         <p class="drop-status" id="dropStatus" aria-live="polite"></p>
       </div>
-      <p class="sec-sub compare-manual">Or type the numbers in. Leave a value blank if the quote doesn't state it &mdash; blank means unknown, not zero. Type 0 only when the quote explicitly charges nothing. A proposal gets a total only when every field is filled. Scanned quotes (photos, image-only PDFs) have no text to read, so those need typing.</p>
+      <p class="sec-sub compare-manual">Or type the numbers in. Leave a value blank if the quote doesn't state it. Type 0 only if the quote says there&rsquo;s no charge. A proposal gets a total only when every field is filled. Scanned quotes (photos, image-only PDFs) have no text to read, so those need typing.</p>
       <div class="compare-cards" id="compareCards"></div>
     </section>
 
     <section class="ledger on-ink compare-results" aria-labelledby="res-title" aria-live="polite">
-      <div class="ledger-head"><span class="ledger-title" id="res-title">Normalized comparison</span><span class="ledger-title">Annual unless noted</span></div>
+      <div class="ledger-head"><span class="ledger-title" id="res-title">Comparison</span><span class="ledger-title">Annual unless noted</span></div>
       <p class="compare-status" id="comparisonStatus"></p>
       <div class="compare-scroll"><table class="compare-table"><caption>Proposal costs on identical assumptions</caption><thead><tr><th scope="col">Cost line</th><th scope="col">Proposal A</th><th scope="col">Proposal B</th><th scope="col">Proposal C</th></tr></thead><tbody id="compareRows"></tbody></table></div>
       <div class="ledger-foot">Compares only the terms you entered. Unstated fees, experience modifiers, plan design and contract terms are not included. Make sure every quote covers the same period.</div>
     </section>
-    <div class="compare-actions"><button type="button" class="lab-btn-line" id="downloadCompare">Download CSV</button><a class="lab-textlink" href="/#cost-lab">Model your full employer cost &rarr;</a></div>
+    <div class="compare-actions"><button type="button" class="lab-btn-line" id="downloadCompare">Download CSV</button><a class="lab-textlink" href="/#cost-lab">Work out your full employer cost</a></div>
 
     <section class="panel compare-report" aria-labelledby="rep-title">
       <div class="compare-report-copy">
@@ -93,24 +93,24 @@
         <ul class="compare-report-list">
           <li>Every line priced from what each quote states, with year-by-year totals once a quote is complete</li>
           <li>What drives the gap between them, line by line</li>
-          <li>The questions to put to each provider before you sign &mdash; built from what each quote leaves unstated</li>
+          <li>The questions to put to each provider before you sign, based on what each quote leaves out</li>
           <li>Which figures came from your files and which you typed</li>
         </ul>
       </div>
       <form class="compare-report-form" id="reportForm" novalidate>
         <label for="reportEmail">Business email</label>
         <div class="quote-box"><input type="email" id="reportEmail" name="email" placeholder="you@yourcompany.com" autocomplete="email" aria-describedby="reportNote"><button type="submit" class="btn-go" id="sendReport" disabled>Send me the report</button></div>
-        <label class="compare-report-help"><input type="checkbox" id="reportHelp" name="help"> Help me fill in what's missing &mdash; reply to me by email</label>
-        <p class="compare-report-note" id="reportNote">Emailed reports are being connected. Nothing is sent yet &mdash; use Download CSV for now.</p>
+        <label class="compare-report-help"><input type="checkbox" id="reportHelp" name="help"> Help me fill in what's missing. Reply to me by email.</label>
+        <p class="compare-report-note" id="reportNote">You can download a spreadsheet (CSV) now.</p>
       </form>
     </section>
   </div>
 </main>
 
 <footer class="footer">
-  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
-    <a href="/#cost-lab">Cost Lab</a>
+    <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
     <a href="/peo-rankings">PEO rankings</a>
     <a href="/white-paper">White paper</a>
@@ -120,14 +120,14 @@
     <a href="/states/">State rates</a>
     <a href="/dmv-employer-cost-index">DMV cost index</a>
     <a href="/maryland-famli-calculator">MD FAMLI calculator</a>
-    <a href="/peo-pricing-explained">Pricing, explained</a>
+    <a href="/peo-pricing-explained">PEO pricing</a>
     <a href="/hidden-costs">Hidden costs</a>
     <a href="/insights">Guides</a>
     <a href="/methodology">Ranking methodology</a>
     <a href="/about">About</a>
     <a href="/privacy">Privacy</a>
   </div>
-  <p class="footer-disclosure">The Cost Lab, Quote Comparator and Data Library assume no PEO savings, favor no provider, and send nothing to any PEO.</p>
+  <p class="footer-disclosure">We don&rsquo;t send anything you enter here to a PEO.</p>
 </footer>
 
 <script src="/assets/js/quote-parse.js" defer></script>

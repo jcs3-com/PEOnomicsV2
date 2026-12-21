@@ -45,7 +45,7 @@ for j in D['minimumWage']['jurisdictions']:
     check(row in page, f"floor row {j['name']}")
 gap = floor['dc'] - floor['va']
 check(f"{usd0(floor['dc'])} a year in DC" in text and f"{usd0(floor['va'])} in Virginia" in text, 'headline figures')
-check(f'{usd0(gap)} gap' in text, f'headline gap {usd0(gap)}')
+check(f'{usd0(gap)} difference' in text, f'headline gap {usd0(gap)}')
 check(usd0(floor['va']) in page.split('og:description')[1][:300], 'og:description figures')
 
 # tipped

@@ -12,7 +12,7 @@
   if (!form || !btn || !note || !window.PEOCompare) return;
   const status = msg => { note.textContent = msg; };
   const money = v => '$' + Math.round(v).toLocaleString('en-US');
-  const OFF = 'Emailed reports are being connected. Nothing is sent yet — use Download CSV for now.';
+  const OFF = 'Emailed reports aren’t available right now. You can download a spreadsheet (CSV) instead.';
   const KEY_RE = /^0x[0-9A-Za-z_-]{10,}$/;
   let key = (document.querySelector('meta[name="peonomics-turnstile-site-key"]')?.content || '').trim();
   const PERSONAL = new Set(['gmail.com','googlemail.com','outlook.com','hotmail.com','live.com','msn.com','yahoo.com','yahoo.co.uk','ymail.com','icloud.com','me.com','mac.com','aol.com','proton.me','protonmail.com','pm.me','mail.com','gmx.com','comcast.net','verizon.net','att.net']);
@@ -74,7 +74,7 @@
       const j = await res.json().catch(() => ({}));
       window.peoTrack && window.peoTrack('report_requested', { outcome: res.ok && j.ok ? 'accepted' : (j.error || 'error'), employees: snap.common.employees });
       if (!res.ok || !j.ok) { status(ERR[j.error] || 'Report could not be sent. Nothing was sent.'); return; }
-      status(`Accepted for delivery to ${email}. It usually arrives within a few minutes — check spam if not.`);
+      status(`Accepted for delivery to ${email}. It should arrive in a few minutes. Check your spam folder if it doesn’t.`);
     } catch {
       status('Network error. The report may not have been sent; please try again.');
     } finally {

@@ -106,7 +106,7 @@
     card.addEventListener('drop', e => {
       if (!hasFiles(e)) return; e.preventDefault(); e.stopPropagation(); card.classList.remove('is-drop');
       const f = e.dataTransfer.files[0]; if (f) loadInto(letter, f);
-      if (e.dataTransfer.files.length > 1) setDropStatus('One file per proposal card — only ' + f.name + ' was loaded into Proposal ' + letter + '. Drop several files on the box above to fill empty proposals.');
+      if (e.dataTransfer.files.length > 1) setDropStatus('Each proposal takes one file, so only ' + f.name + ' was loaded into Proposal ' + letter + '. Drop several files on the box above to fill empty proposals.');
     });
     root.append(card);
   }
@@ -188,7 +188,7 @@
       const p = el('p', 'ev-alts', item ? 'Also in the file: ' : 'Found in the file (pick one): ');
       for (const c of usable) {
         const b = el('button', 'ev-chip', (key === 'fee' && c.basis === 'pct') ? c.value + '%' : String(c.value)); b.type = 'button';
-        b.title = [c.note, c.evidence].filter(Boolean).join(' — ');
+        b.title = [c.note, c.evidence].filter(Boolean).join('. ');
         b.addEventListener('click', () => {
           setField(L, key, c.value);
           if (key === 'fee' && c.basis) $(L + '-feeBasis').value = c.basis;
@@ -223,7 +223,7 @@
     const missing = REQUIRED.filter(k => !found.includes(k));
     const st = $(L + '-status'); st.replaceChildren();
     const p = el('p', 'card-read');
-    p.append(el('strong', '', filename), ` — ${found.length} of ${REQUIRED.length} pricing figures found` + (checks ? `, ${checks} to check.` : '.'));
+    p.append(el('strong', '', filename), `: ${found.length} of ${REQUIRED.length} pricing figures found` + (checks ? `, ${checks} to check.` : '.'));
     st.append(p);
     if (missing.length) st.append(el('p', 'card-missing', 'Not in the file: ' + missing.map(k => NAMES[k]).join(', ') + '. Blank stays "not stated" until you type a number (0 only if the quote says so).'));
   }
@@ -250,10 +250,10 @@
   const zone = $('quoteDrop'), many = $('quoteFiles');
   async function takeFiles(list) {
     const files = [...list].slice(0, 3);
-    if (list.length > 3) setDropStatus('Up to three files at a time — the first three were used.');
+    if (list.length > 3) setDropStatus('You can add three files at a time. We used the first three.');
     const empty = COLS.filter(cardEmpty);
     if (!empty.length) { setDropStatus('All three proposals already have numbers. Drop a file onto a proposal card to replace it, or Clear one first.'); return; }
-    if (files.length > empty.length) setDropStatus(`Only ${empty.length} empty proposal${empty.length > 1 ? 's' : ''} left — ${files.slice(empty.length).map(f => f.name).join(', ')} not loaded.`);
+    if (files.length > empty.length) setDropStatus(`Only ${empty.length} empty proposal${empty.length > 1 ? 's' : ''} left, so these weren’t loaded: ${files.slice(empty.length).map(f => f.name).join(', ')}.`);
     else if (list.length <= 3) setDropStatus('');
     zone.closest('section').querySelector('.compare-cards').scrollIntoView({ behavior: 'smooth', block: 'start' });
     // one at a time, in order, so Proposal A's file (not the fastest parse) sets shared assumptions
