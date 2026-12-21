@@ -1,0 +1,10 @@
+import assert from 'node:assert'; import { onRequestPost, clean } from '../functions/api/survey.js';
+const base = { status:'never', role:'owner', headcount:'10_24', industry:'tech', state:'MD' };
+const former = { ...base, status:'former', billing:'percent', itemized:'no', tenure:'1_2', renewal:'up_10_plus', service:'2', reason:'cost', next:'another_peo' };
+assert(clean(base)); assert(clean(former)); assert(!clean({ ...base, reason:'cost' })); assert(!clean({ ...base, email:'x' })); assert(!clean({ ...base, state:'ZZ' })); assert(!clean({ status:'never' }));
+const rows=[]; const env={ SURVEY_DB:{ prepare:()=>({ bind:(...a)=>({ run:async()=>rows.push(a) }) }) } };
+const post=(b,o='https://peonomics.com',e=env)=>onRequestPost({ env:e, request:new Request('https://peonomics.com/api/survey',{ method:'POST', headers:{ origin:o }, body:JSON.stringify(b) }) });
+assert.equal((await post({ answers:former, website:'', ms:9000 })).status,201); assert.equal(rows.length,1);
+await post({ answers:former, website:'spam', ms:9000 }); await post({ answers:former, website:'', ms:10 }); assert.equal(rows.length,1);
+assert.equal((await post({ answers:base, ms:9000 },'https://evil.com')).status,403); assert.equal((await post({ answers:{}, ms:9000 })).status,400); assert.equal((await post({ answers:base, ms:9000 },undefined,{})).status,503);
+console.log('survey: 13 passed');

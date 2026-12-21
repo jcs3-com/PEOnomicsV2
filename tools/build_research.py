@@ -1,0 +1,224 @@
+#!/usr/bin/env python3
+"""Builds /peo-rankings, /methodology, /white-paper and /survey, and syncs nav + footer on every page."""
+import json, re, html, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / 'tools'))
+from site_chrome import nav, footer, NAV_LINKS
+D = json.loads((ROOT / 'data/peo-rankings-2026.json').read_text())
+E = html.escape
+DATE = '2026-12-21'
+
+def page(slug, title, desc, h1, lead, body, crumb, ld='Article'):
+    j = json.dumps({'@context': 'https://schema.org', '@type': ld, 'headline' if ld == 'Article' else 'name': title,
+        'description': desc, 'url': f'https://peonomics.com/{slug}', **({'author': {'@type': 'Organization', 'name': 'PEOnomics'}, 'datePublished': DATE, 'dateModified': DATE} if ld == 'Article' else {})})
+    active = '/' + slug if any(h == '/' + slug for h, _ in NAV_LINKS) else ''
+    (ROOT / f'{slug}.html').write_text(f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{E(title)} | PEOnomics</title>
+  <meta name="description" content="{E(desc)}">
+  <meta property="og:title" content="{E(title)} | PEOnomics">
+  <meta property="og:description" content="{E(desc)}">
+  <meta property="og:type" content="{'article' if ld == 'Article' else 'website'}">
+  <meta property="og:url" content="https://peonomics.com/{slug}">
+  <meta property="og:image" content="https://peonomics.com/assets/images/og-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <link rel="stylesheet" href="/assets/css/content.css">
+  <link rel="stylesheet" href="/assets/css/research.css">
+  <script type="application/ld+json">{j}</script>
+  <link rel="canonical" href="https://peonomics.com/{slug}">
+</head>
+<body>
+{nav(active)}
+<main class="research">
+  <div class="r-head">
+    <div class="eyebrow">{crumb}</div>
+    <h1>{h1}</h1>
+    <p class="r-lead">{lead}</p>
+  </div>
+{body}
+</main>
+{footer()}
+<script src="/assets/js/track.js" defer></script>
+</body>
+</html>
+''')
+
+def table(head, rows, cls=''):
+    h = ''.join(f'<th scope="col"{" class=n" if i in num else ""}>{x}</th>' for num, head in [head] for i, x in enumerate(head))
+    b = ''.join('<tr>' + ''.join(f'<td{" class=n" if i in head[0] else ""}>{c}</td>' for i, c in enumerate(r)) + '</tr>' for r in rows)
+    return f'<div class="r-table"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
+
+# ---------- rankings ----------
+T = {'above': 'Above', 'in line': 'In line', 'below': 'Below'}
+rows = [[r['rank'], f"<strong>{E(r['peo'])}</strong><small>{r['plan_state']}</small>", f"{r['retention_pct']:.1f}%",
+         f"{r['range_low']:.0f}&ndash;{r['range_high']:.0f}%", f"<span class='t {r['tier'][:2]}'>{T[r['tier']]}</span>", f"{r['clients_2023']:,}",
+         f"{r['late_2023_pct']:.2f}% / {r['late_2024_pct']:.2f}%", f"<strong>{r['score']:.1f}</strong>"] for r in D['rows']]
+page('peo-rankings', 'PEO rankings 2026: which PEOs keep their clients',
+  '29 IRS-certified PEOs ranked on client retention and on-time retirement deposits, from federal filings. Includes regional PEOs, not just national names.',
+  'Which PEOs <em>keep their clients?</em>',
+  f'29 IRS-certified PEOs, ranked on what they file with the federal government. We followed {D["clients"]:,} client employers from 2023 to 2024 to see who stayed.',
+f'''  <div class="r-body">
+    <ul class="r-points">
+      <li><strong>Mid-size and regional PEOs fill the top of the list.</strong> SWBC, Engage, Alcott, Axcet and Questco lead it.</li>
+      <li><strong>The biggest names sit in the middle or lower.</strong> Oasis (Paychex) is 14th, TriNet 19th and ADP TotalSource 25th.</li>
+      <li><strong>Read the range, not just the rank.</strong> PEOs with similar scores are close to tied, and small PEOs have wide ranges.</li>
+    </ul>
+  </div>
+  <div class="r-wide">
+    <p class="r-note r-swipe">Swipe the table sideways for ranges, late deposits and scores.</p>
+    {table(({0,2,3,5,6,7}, ['#', 'PEO', 'Clients kept', 'Likely range', f'Against {D["pooled_retention_pct"]}% average', '2023 clients', 'Late deposits 2023 / 2024', 'Score']), rows, 'rank')}
+    <p class="r-note">Clients kept: share of client employers with money in the PEO&rsquo;s 401(k) plan at the end of 2023 that still had money in it at the end of 2024. Late deposits: employee contributions the plan reported sending in late, as a share of all contributions. State: plan sponsor&rsquo;s mailing address. <a href="/data/peo-rankings-2026.csv">Download the data (CSV)</a></p>
+  </div>
+  <div class="r-body">
+    <h2>What this ranking can&rsquo;t tell you</h2>
+    <ul>
+      <li><strong>Price.</strong> PEOs don&rsquo;t file their fees. <a href="/compare">Compare the quotes you have</a> instead.</li>
+      <li><strong>Clients who skip the 401(k).</strong> Only employers in the PEO&rsquo;s retirement plan appear in the filings.</li>
+      <li><strong>Why a client left.</strong> Some closed or were sold. Some may have kept the PEO and dropped the plan.</li>
+      <li><strong>Service, software or health plans.</strong> We don&rsquo;t score what we can&rsquo;t measure the same way for everyone.</li>
+    </ul>
+    <h2>Certified, but not ranked</h2>
+    <ul>
+      <li><strong>Insperity, Amplify HR, Clear PEO:</strong> their plan filings don&rsquo;t list client employers.</li>
+      <li><strong>Justworks:</strong> its 2023 filing listed only 10 employers, against more than 5,800 in 2024.</li>
+      <li><strong>PrestigePEO:</strong> its plans were merged under a new sponsor in 2024, so the years don&rsquo;t compare.</li>
+      <li><strong>ArmHR, InTandem HR, IntelliPro, OnePoint HRO:</strong> no usable client list for one of the two years.</li>
+      <li><strong>American One Source, Avalon HR, Erigo:</strong> fewer than 40 clients in the plan, too few to rank.</li>
+    </ul>
+    <p>We found no matching PEO plan for the other certified PEOs. PEOs without active IRS certification aren&rsquo;t ranked, though many run plans that appear in our <a href="/white-paper">white paper</a>.</p>
+    <p><a href="/methodology">How the score works</a> &middot; Think a figure is wrong? <a href="/contact">Send us the filing</a> and we&rsquo;ll correct it.</p>
+    <div class="r-cta"><p><strong>Have you used a PEO, or decided against one?</strong> Our two-minute survey covers what filings can&rsquo;t: price, service and why companies leave.</p><a class="btn-go" href="/survey">Take the survey</a></div>
+  </div>''', 'Rankings &middot; December 2026')
+
+# ---------- methodology ----------
+page('methodology', 'How we rank PEOs',
+  'The PEOnomics ranking method: IRS certification to qualify, then client retention and on-time retirement deposits from Form 5500 filings.',
+  'How we <em>rank PEOs</em>',
+  'We replaced editorial star ratings in December 2026. Every number in the ranking now comes from a public federal file that you can check.',
+f'''  <div class="r-body">
+    <h2>1. Who qualifies</h2>
+    <p>A PEO is ranked if it meets all three tests:</p>
+    <ul>
+      <li>It was on the IRS list of active <a href="https://www.irs.gov/node/24376">certified PEOs</a> dated August 7, 2026.</li>
+      <li>Its retirement plan filings listed client employers for both 2023 and 2024, in a way that can be compared.</li>
+      <li>At least 40 of those clients had money in the plan at the end of 2023.</li>
+    </ul>
+    <p>Certification comes first because certified PEOs must post a bond and pass IRS financial reviews. It is voluntary, so an uncertified PEO isn&rsquo;t necessarily a poor one. We match companies by name and address and group plans under one brand.</p>
+    <h2>2. Client retention: 70 points</h2>
+    <p>Since 2023, plans shared by several employers have had to list each one with its tax ID, on Schedule MEP of <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets">Form 5500</a>. We count the clients with a balance at the end of 2023, then check which still had one at the end of 2024.</p>
+    <p>Small PEOs can look perfect or terrible by luck. So we blend each PEO&rsquo;s result with 100 clients&rsquo; worth of the group average, {D["pooled_retention_pct"]}%. An adjusted rate of 80% or less earns 0 points and 100% earns 70.</p>
+    <h2>3. On-time deposits: 30 points</h2>
+    <p>Plans must report employee contributions that were sent in late (Schedule H, line 4a). Each year is worth 15 points. A plan with nothing late gets all 15. Points fall evenly to zero as late money reaches 0.5% of contributions. Some late deposits start with a client&rsquo;s payroll, not the PEO.</p>
+    <h2>4. The likely range</h2>
+    <p>The range is a 95% interval for the unadjusted retention rate. &ldquo;Above&rdquo; and &ldquo;Below&rdquo; mean the whole range falls on one side of the average. Everyone else is in line with it.</p>
+    <h2>Choices that affect the result</h2>
+    <ul>
+      <li>The 70/30 split and the 100-client blend are our judgment. Halving or doubling the blend barely changes the order.</li>
+      <li>We left out plan fees, because plans that pay fees through their funds look cheaper than they are.</li>
+      <li>We left out participation, because some filings report account counts that can&rsquo;t be right.</li>
+      <li>Company size, brand recognition and reviews play no part.</li>
+    </ul>
+    <h2>Updates and corrections</h2>
+    <p>We&rsquo;ll rerun the ranking when the Labor Department has a full set of 2025 filings, likely in late 2027. PEOs can&rsquo;t pay to be ranked or moved. If you find an error, <a href="/contact">send us the filing</a>. We&rsquo;ll fix it and note the change here.</p>
+    <p><a href="/peo-rankings">See the rankings</a> &middot; <a href="/data/peo-rankings-2026.csv">Download the data</a></p>
+    <p class="r-note">This page covers rankings only. The Cost Lab&rsquo;s formulas are <a href="/#the-math">on the homepage</a> and its sources are in the <a href="/data-library">data library</a>.</p>
+  </div>''', 'Methodology')
+
+# ---------- white paper ----------
+page('white-paper', 'Who stays, who leaves: PEO client retention in federal filings',
+  'A PEOnomics working paper following 30,715 client employers across 134 PEOs. 88.7% stayed from 2023 to 2024. One in five who left turned up at another PEO.',
+  'Who stays, <em>who leaves</em>',
+  'What federal filings show about client retention across 134 PEOs. A PEOnomics working paper, version 0.1, December 2026.',
+f'''  <div class="r-body">
+    <div class="r-stats">
+      <div><b>88.7%</b><span>of client employers were still in their PEO&rsquo;s plan a year later</span></div>
+      <div><b>20%</b><span>of those who left turned up in another PEO&rsquo;s plan</span></div>
+      <div><b>28%</b><span>of those who left had a retirement plan of their own in 2024</span></div>
+    </div>
+    <h2>Why we did this</h2>
+    <p>Business owners choosing a PEO usually meet client retention as a claim in a sales deck, and it has been hard to check. That got easier with the 2023 plan year, when shared retirement plans began listing participating employers by tax ID in a form computers can read.</p>
+    <p>We used those lists to follow clients from one year to the next.</p>
+    <h2>What we looked at</h2>
+    <p>For 2024 we found 156 retirement plans run by PEOs with at least 10 client employers. Together they covered about 42,150 employers, 1.42 million active participants and $44.8 billion in assets.</p>
+    <p>For retention, we followed 30,715 client employers at 134 PEOs that filed usable lists for both years.</p>
+    <h2>Finding 1: most clients stay, but PEOs differ</h2>
+    <p>Overall, 88.7% of clients were still in the plan a year later (95% range: 86.7% to 90.6%). Among the 69 PEOs with 40 or more clients, the middle one kept 91.3%. One in ten kept fewer than 82%, and one in ten kept about 96% or more.</p>
+    <h2>Finding 2: small PEOs held on to more, but it isn&rsquo;t proven</h2>
+    {table(({1,2,3}, ['PEO size (clients in plan)', 'Clients kept', 'Clients', 'PEOs']), [['10&ndash;49','92.9%','2,013','76'],['50&ndash;199','89.0%','3,828','39'],['200&ndash;999','89.6%','6,485','14'],['1,000 or more','87.9%','18,389','5']])}
+    <p>PEOs with fewer than 200 clients kept 90.3%, against 88.3% for larger ones. Because results vary so much between PEOs, that two-point gap could be chance (95% range: &minus;1.3 to +5.1 points). Another year of filings should help settle it.</p>
+    <h2>Finding 3: about half of those who left can be traced</h2>
+    {table(({1,2}, ['Where they were in 2024', 'Clients', 'Share']), [['Had a plan of their own','974','28%'],['In another PEO&rsquo;s plan','693','20%'],['In a pooled plan','64','2%'],['In another shared plan','55','2%'],['No plan found','1,679','48%']])}
+    <p>&ldquo;No plan found&rdquo; covers companies that closed, were sold, changed tax ID or stopped offering a plan. We can&rsquo;t tell these apart yet.</p>
+    <h2>Finding 4: late deposits are more common in PEO plans</h2>
+    <p>One in three PEO plans (51 of 156) reported sending in some employee contributions late in 2024. Among large single-employer plans it was 21%. PEO plans collect from many employers, so they have more chances to be late. Where it happened, the typical amount was 0.75% of the year&rsquo;s contributions.</p>
+    <h2>Limits</h2>
+    <ul>
+      <li>We see only clients who joined the PEO&rsquo;s retirement plan. They may be larger or more settled than those who didn&rsquo;t.</li>
+      <li>Leaving the plan isn&rsquo;t always leaving the PEO.</li>
+      <li>Some big PEOs are missing because they don&rsquo;t list clients in a comparable way.</li>
+      <li>Two years give one comparison. We can&rsquo;t show a trend.</li>
+      <li>This is a working paper. It hasn&rsquo;t been peer reviewed.</li>
+    </ul>
+    <h2>What comes next</h2>
+    <p>Filings show who left. They don&rsquo;t show why, or what it cost. Our survey asks owners and managers about billing, renewals, service and reasons for leaving. We&rsquo;ll add the results to the next version.</p>
+    <div class="r-cta"><p><strong>Add your experience.</strong> Anonymous, about two minutes. You don&rsquo;t need to have used a PEO.</p><a class="btn-go" href="/survey">Take the survey</a></div>
+    <h2>Data and method</h2>
+    <p>Sources: Labor Department <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets">Form 5500 datasets</a> for 2023 and 2024, downloaded December 21, 2026. We used plans marked as PEO plans whose sponsors are in business-service industries. Clients were matched by employer tax ID. A client counts as kept if it had a balance in any of the same PEO&rsquo;s plans at the end of 2024. Ranges for the overall rate and size gap come from resampling whole PEOs. We excluded Justworks, whose 2023 list was incomplete.</p>
+    <p class="r-note">Cite as: PEOnomics (2026). <em>Who stays, who leaves: PEO client retention in federal filings.</em> Working paper 0.1. https://peonomics.com/white-paper</p>
+    <p><a href="/peo-rankings">See how individual PEOs ranked</a></p>
+  </div>''', 'White paper &middot; Working draft')
+
+# ---------- survey ----------
+STATES = 'AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY'.split()
+Q = [
+ ('status', 'Which best describes your company?', '', [('current','We use a PEO now'),('former','We used a PEO and left'),('evaluated','We looked at PEOs and didn&rsquo;t sign'),('never','We&rsquo;ve never looked at one')]),
+ ('role', 'What is your role?', '', [('owner','Owner or executive'),('finance','Finance'),('hr','HR or people operations'),('operations','Operations or office management'),('other','Something else')]),
+ ('headcount', 'How many employees does your company have?', '', [('1_9','1&ndash;9'),('10_24','10&ndash;24'),('25_49','25&ndash;49'),('50_99','50&ndash;99'),('100_249','100&ndash;249'),('250_plus','250 or more')]),
+ ('industry', 'What industry are you in?', '', [('professional','Professional or office'),('construction','Construction or trades'),('hospitality','Restaurants or hospitality'),('retail','Retail or services'),('health','Health care'),('nonprofit','Nonprofit or education'),('manufacturing','Manufacturing or logistics'),('tech','Technology'),('other','Something else')]),
+ ('billing', 'How does or did the PEO charge you?', 'user', [('percent','A percentage of payroll'),('pepm','A flat fee per employee'),('mix','A mix'),('unsure','Not sure')]),
+ ('itemized', 'Can or could you see the PEO&rsquo;s own fee on the invoice?', 'user', [('yes','Yes, clearly'),('partly','Partly'),('no','No')]),
+ ('tenure', 'How long have you been, or were you, with the PEO?', 'user', [('lt1','Less than a year'),('1_2','1&ndash;2 years'),('3_5','3&ndash;5 years'),('gt5','More than 5 years')]),
+ ('renewal', 'At your last renewal, what happened to the total cost?', 'user', [('down','It went down'),('flat','About the same, up to 3% more'),('up_3_10','Up 3&ndash;10%'),('up_10_plus','Up more than 10%'),('none','No renewal yet'),('unsure','Not sure')]),
+ ('service', 'How would you rate the PEO&rsquo;s service?', 'user', [('1','1, poor'),('2','2'),('3','3'),('4','4'),('5','5, excellent')]),
+ ('reason', 'What was the main reason you left?', 'former', [('cost','Cost or a renewal increase'),('service','Service'),('benefits','Benefits'),('outgrew','We outgrew it'),('technology','Technology'),('control','We wanted more control'),('sold_closed','The company was sold or closed'),('other','Something else')]),
+ ('next', 'What did you move to?', 'former', [('another_peo','Another PEO'),('payroll_broker','A payroll provider and our own broker'),('in_house','Mostly in-house'),('aso','HR outsourcing without co-employment'),('none','Nothing, the company closed or was sold'),('other','Something else')]),
+ ('no_sign', 'What was the main reason you didn&rsquo;t sign?', 'evaluated', [('cost','Cost'),('unclear','The pricing was hard to understand'),('control','We didn&rsquo;t want co-employment'),('benefits','The benefits weren&rsquo;t better'),('timing','Timing'),('other','Something else')]),
+]
+def q(i, x):
+    k, label, show, opts = x
+    o = ''.join(f'<label><input type="radio" name="{k}" value="{v}"{" required" if not show else ""}> {t}</label>' for v, t in opts)
+    return f'<fieldset data-show="{show}"{" hidden" if show else ""}><legend>{label}</legend><div class="opts">{o}</div></fieldset>'
+page('survey', 'PEO experience survey',
+  'A two-minute anonymous survey for business owners and managers on PEO pricing, renewals, service and why companies stay or leave.',
+  'Your side <em>of the story</em>',
+  'Two minutes, anonymous, no email. For owners and managers at U.S. companies, whether or not you&rsquo;ve used a PEO.',
+f'''  <div class="r-body">
+    <form id="survey" class="r-form" novalidate>
+      {"".join(q(i, x) for i, x in enumerate(Q))}
+      <fieldset data-show=""><legend><label for="state">Which state is your company based in?</label></legend><select id="state" name="state" required><option value="">Choose a state</option>{"".join(f"<option>{s}</option>" for s in STATES)}</select></fieldset>
+      <div class="hp" aria-hidden="true"><label>Website <input name="website" tabindex="-1" autocomplete="off"></label></div>
+      <p class="r-note">We store your answers and the date. We don&rsquo;t store your name, email, company or IP address with them, so we can&rsquo;t find or delete one response later. We publish totals only, never a group smaller than 10. <a href="/privacy">Privacy</a></p>
+      <button class="btn-go" type="submit">Submit answers</button>
+      <p id="s-msg" class="r-msg" role="alert"></p>
+    </form>
+    <div id="s-done" hidden tabindex="-1"><h2>Thank you. Your answers are in.</h2><p>We&rsquo;ll publish the results in the next version of the <a href="/white-paper">white paper</a>.</p><p>While you&rsquo;re here, you can <a href="/compare">compare PEO quotes</a> or see <a href="/peo-rankings">which PEOs keep their clients</a>.</p></div>
+  </div>
+  <script src="/assets/js/survey.js" defer></script>''', 'Survey', 'WebPage')
+
+(ROOT / 'functions/lib/survey-schema.js').write_text('/* GENERATED by tools/build_research.py */\nexport const QUESTIONS = ' + json.dumps({k: {'show': s, 'values': [v for v, _ in o]} for k, _, s, o in Q} | {'state': {'show': '', 'values': STATES}}, indent=1) + ';\n')
+
+# ---------- chrome sync ----------
+for f in [*ROOT.glob('*.html'), *ROOT.glob('states/*.html')]:
+    s = f.read_text()
+    m = re.search(r'<nav class="nav">.*?</nav>(?:\s*<!--/nav-->)?', s, re.S)
+    if m:
+        a = re.search(r'href="([^"]+)" class="is-active"', m.group())
+        s = s[:m.start()] + nav(a.group(1) if a else '') + s[m.end():]
+    s = re.sub(r'<footer class="footer">.*?</footer>', lambda _: footer(), s, flags=re.S)
+    f.write_text(s)

@@ -3,7 +3,7 @@
 This file is the **only** source of truth for what is done, open, dropped, or pending a decision.
 Not chat history. Not artifacts. When you finish or add work, update this file in the same commit.
 
-**Last updated:** 2026-11-09 (no GitHub links on the site ahead of making the repo private. Earlier today: privacy notice final + indexable; /quote → 301. Earlier today: real 404 page; unknown URLs no longer serve the homepage as a 200. 2026-11-06: Search Console + Bing verified; Analytics Engine `EVENTS` bound + Crawler Hints on via the Cloudflare API connector; traffic baseline recorded. 2026-11-03: Maryland FAMLI calculator page + FAMLI rule correction + first-payment countdown posts + Bing/Crawler Hints owner steps; earlier today: Comparator report sends with incomplete quotes + owner copy; earlier today: drag-and-drop quote files parsed in the browser + emailed comparison report. Report delivery LIVE in production 2026-11-03. Prior: Homepage first screen simplified to email box + slider Cost Lab. Prior: auto-post feed for the LinkedIn page; DMV Employer Cost Index; VA SUI 2.73%. Prior: activation release: health check, shared rate limiter, scenario logging, Turnstile key via env; data/unification/analytics releases follow)
+**Last updated:** 2026-12-21 (no GitHub links on the site ahead of making the repo private. Earlier today: privacy notice final + indexable; /quote → 301. Earlier today: real 404 page; unknown URLs no longer serve the homepage as a 200. 2026-11-06: Search Console + Bing verified; Analytics Engine `EVENTS` bound + Crawler Hints on via the Cloudflare API connector; traffic baseline recorded. 2026-11-03: Maryland FAMLI calculator page + FAMLI rule correction + first-payment countdown posts + Bing/Crawler Hints owner steps; earlier today: Comparator report sends with incomplete quotes + owner copy; earlier today: drag-and-drop quote files parsed in the browser + emailed comparison report. Report delivery LIVE in production 2026-11-03. Prior: Homepage first screen simplified to email box + slider Cost Lab. Prior: auto-post feed for the LinkedIn page; DMV Employer Cost Index; VA SUI 2.73%. Prior: activation release: health check, shared rate limiter, scenario logging, Turnstile key via env; data/unification/analytics releases follow)
 
 ---
 
@@ -268,7 +268,15 @@ Not chat history. Not artifacts. When you finish or add work, update this file i
   (`site_chrome.py` + regen); homepage rates link → `/data/rates-2026.json` (served by the site); data library
   "open an issue" → contact page; Dataset JSON-LD `license` (pointed at the repo) removed. AI_GUIDE §0.1 updated.
 
+- **Rankings, white paper, survey (2026-12-21):** `/peo-rankings` (29 IRS-certified PEOs, Form 5500 retention + late deposits),
+  new `/methodology`, `/white-paper` (working paper 0.1), `/survey` → `POST /api/survey` → D1 `peonomics-survey` (binding `SURVEY_DB`,
+  production only; anonymous codes + date). Built by `tools/build_research.py`; analysis in `tools/rankings2026/`.
+  Old `/best-peo-*` pages 301 to `/peo-rankings`. Phone menu added to the shared nav.
+
 ## 🔲 Open — prioritized
+
+- [ ] **Rankings refresh** once DOL's 2025 plan-year files are complete (about Nov 2027): rerun `tools/rankings2026/`.
+- [ ] **White paper 0.2:** add survey results at 100+ responses; academic partner to be confirmed (don't name one on the site before then).
 
 ### P0.1 — owner-only setup (credentials; Claude must not handle them) — step-by-step in `docs/OWNER_SETUP.md`
 - [x] **Usage/event log:** paste `apps-script/usage-log-v2.gs` into the sheet "PEOnomics — Cost Lab
@@ -401,9 +409,8 @@ Not chat history. Not artifacts. When you finish or add work, update this file i
 - **Methodology / disclosure wording** — reconcile the public methodology + any "#1 ranking"
   language with the current PEOnomics-direct fulfillment model **and** the Cost Lab's
   "no PEO hand-off" promise. Owner-only factual claim.
-  - 2026-10-28 (resolved by owner): no paid or referral relationship with any PEO and no employment
-    connection. Disclosure removed site-wide; methodology states no paid relationship. Rankings left as
-    scored. Possible removal of the ranking pages is for the next site-wide strategy update.
+  - 2026-10-28 (resolved by owner): disclosure removed site-wide. 2026-12-21: superseded. Editorial rankings
+    retired; the site makes no independence or relationship claims. Don't add any without the owner's sign-off.
 - **Legacy lead endpoint** — delete `/api/lead` + lead sheet webhook, or keep for another use?
 - **Security:** rotate any credentials pasted in past chats (Cloudflare token, R2 keys, GitHub
   PATs). Treat all as burned.

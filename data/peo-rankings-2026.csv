@@ -1,0 +1,30 @@
+rank,peo,plan_state,clients_2023,clients_kept,retention_pct,range_low,range_high,tier,late_2023_pct,late_2024_pct,score
+1,SWBC PEO,TX,113,109,96.5,91.3,98.6,above,0.0,0.0,74.5
+2,Engage PEO,FL,498,460,92.4,89.7,94.4,above,0.0,0.0,71.0
+3,Alcott HR,NY,147,138,93.9,88.8,96.7,above,0.0,0.0,70.9
+4,Axcet HR Solutions,KS,117,110,94.0,88.2,97.1,in line,0.0,0.0,70.1
+5,Questco,TX,392,359,91.6,88.4,93.9,in line,0.0,0.0,68.3
+6,ExtensisHR,NJ,389,355,91.3,88.0,93.7,in line,0.0,0.0,67.3
+7,Sequoia One,AZ,670,610,91.0,88.6,93.0,above,0.0,0.01,67.3
+8,LandrumHR,FL,161,148,91.9,86.7,95.2,in line,0.0,0.0,67.1
+9,Propel HR,SC,60,56,93.3,84.1,97.4,in line,0.0,0.0,66.0
+10,Nextep,OK,458,414,90.4,87.3,92.8,in line,0.0,0.0,65.2
+11,WorkSmart Systems,IN,246,230,93.5,89.7,96.0,above,0.23,0.0,65.1
+12,C2 Essentials,VA,63,57,90.5,80.7,95.6,in line,0.0,0.0,62.3
+13,Optimum Employer Solutions,CA,100,90,90.0,82.6,94.5,in line,0.0,0.0,62.3
+14,"Oasis, a Paychex company",FL,1459,1302,89.2,87.5,90.7,in line,0.01,0.0,61.8
+15,G&A Partners,TX,948,855,90.2,88.1,91.9,in line,0.03,0.09,61.6
+16,Resourcing Edge,TX,446,391,87.7,84.3,90.4,in line,0.0,0.0,57.3
+17,DecisionHR,FL,200,173,86.5,81.1,90.6,in line,0.0,0.0,55.0
+18,Abel HR,NJ,64,54,84.4,73.6,91.3,in line,0.0,0.0,54.0
+19,TriNet,CA,7709,6999,90.8,90.1,91.4,above,0.03,0.59,51.7
+20,LBMC Employment Partners,TN,114,98,86.0,78.4,91.2,in line,0.12,0.0,51.3
+21,GMS,OH,616,529,85.9,82.9,88.4,below,0.0,0.02,51.2
+22,Concurrent HRO,CO,68,56,82.4,71.6,89.6,in line,0.0,0.0,51.0
+23,CoAdvantage,FL,1322,1131,85.6,83.6,87.3,below,0.0,0.0,50.1
+24,Lever1,KS,46,42,91.3,79.7,96.6,in line,0.27,0.2,48.5
+25,ADP TotalSource,FL,6411,5417,84.5,83.6,85.4,below,0.01,0.01,45.5
+26,Syndeo,KS,45,38,84.4,71.2,92.3,in line,1.1,0.0,40.2
+27,Staff Management,IL,42,41,97.6,87.7,99.6,in line,0.98,0.95,39.1
+28,Aspen HR,FL,74,68,91.9,83.4,96.2,in line,2.57,1.48,34.7
+29,Choice Employer Solutions,FL,42,33,78.6,64.1,88.3,below,11.62,12.42,19.4

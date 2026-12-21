@@ -1,3 +1,12 @@
 # Cloudflare Pages redirects. Retired /quote stub -> Cost Lab (server-side 301, 2026-11-09).
 /quote       /#cost-lab  301
 /quote.html  /#cost-lab  301
+# Editorial rankings retired 2026-12-21 for the filings-based ranking.
+/best-peo-small-business  /peo-rankings  301
+/best-peo-small-business.html  /peo-rankings  301
+/best-peo-construction  /peo-rankings  301
+/best-peo-construction.html  /peo-rankings  301
+/best-peo-govcon  /peo-rankings  301
+/best-peo-govcon.html  /peo-rankings  301
+/best-peo-restaurants  /peo-rankings  301
+/best-peo-restaurants.html  /peo-rankings  301

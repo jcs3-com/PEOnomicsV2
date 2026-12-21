@@ -1,0 +1,9 @@
+import pickle,pandas as pd,numpy as np,re
+D=pickle.load(open('D.pkl','rb')); f3,p3=D[2023]; f4,p4=D[2024]
+M={'ADP TotalSource':'ADP TOTALSOURCE GROUP','Abel HR':'ABEL HR, INC','American One Source':'AMERICAN ONE SOURCE, INC','PrestigePEO':'PRESTIGE EMPLOYEE ADMIN|STAFFLINK OUTSOURCING','Alcott HR':'ALCOTT HR GROUP','ArmHR':'ARMHR','Aspen HR':'ASPEN HR PEO','Avalon HR':'AVALON HR LLC','Axcet HR Solutions':'AXCET HR SOLUTIONS','C2 Essentials':'C2 ESSENTIALS','Choice Employer Solutions':'CHOICE EMPLOYER SOL','CoAdvantage':'COADVANTAGE CORP','Concurrent HRO':'CONCURRENT HRO','DecisionHR':'DECISIONHR','Questco':'QUESTCO HOLD','Engage PEO':'THE S2 HR GROUP|GENESIS HR SOLUTIONS','Erigo':'^ERIGO','ExtensisHR':'EXTENSIS GROUP, LLC','G&A Partners':'G & A OUTSOURCING|G&A OUTSOURCING|SLAVIC INTEGRATED','GMS':'^GROUP MANAGEMENT SERVICES, INC','InTandem HR':'INTANDEM HUMAN','IntelliPro':'INTELLIPRO SERVICE','Justworks':'JUSTWORKS EMP','LBMC Employment Partners':'LBMC EMPLOYMENT PARTNERS, LLC','LandrumHR':'LANDRUM PROFESSIONAL','Lever1':'^LEVER1$','Nextep':'NEXTEP, INC','Oasis, a Paychex company':'OASIS OUTSOURCING HOLD','Optimum Employer Solutions':'OPTIMUM EMPLOYER','OnePoint HRO':'ONEPOINT HRO','Propel HR':'PROPEL PEO','Resourcing Edge':'RESOURCING EDGE I, LLC','SWBC PEO':'SWBC PROF','Sequoia One':'SEQUOIA ONE','Staff Management':'^STAFF MANAGEMENT, INC','Syndeo':'SYNDEO OUT','SynchronyHR / Employer Advantage':'CORNERSTONE EMPLOYER SOL','TriNet':'^TRINET HR (III|IV)','WorkSmart Systems':'WORKSMART SYS'}
+def plans(f,r):
+    q=f[f.SPONSOR_DFE_NAME.str.contains(r,na=False)&f.MEP_TYPE_MULTIPLE_EMPLR_PLAN.isin(['1','2','3'])]
+    return q[~q.SPONSOR_DFE_NAME.str.contains('SLAVIC')|q.PLAN_NAME.str.contains('G&A')]
+def lst(f,p,r):
+    x=p[p.ACK_ID.isin(plans(f,r).ACK_ID)&~p.ein.isin(['000000000','nan'])&p.ein.notna()]
+    return x.groupby('ein').bal.agg(['max','count'])
