@@ -44,6 +44,83 @@ export const QUESTIONS = {
    "other"
   ]
  },
+ "hr_hours": {
+  "show": "",
+  "values": [
+   "lt2",
+   "2_5",
+   "6_10",
+   "11_20",
+   "gt20",
+   "unsure"
+  ]
+ },
+ "budget_load": {
+  "show": "",
+  "values": [
+   "none",
+   "lt10",
+   "10_20",
+   "21_30",
+   "31_40",
+   "gt40",
+   "unsure"
+  ]
+ },
+ "health": {
+  "show": "",
+  "values": [
+   "most",
+   "some",
+   "no",
+   "unsure"
+  ]
+ },
+ "left": {
+  "show": "",
+  "values": [
+   "0",
+   "1_2",
+   "3_5",
+   "6_10",
+   "gt10",
+   "unsure"
+  ]
+ },
+ "replace": {
+  "show": "",
+  "values": [
+   "lt1k",
+   "1k_5k",
+   "5k_10k",
+   "10k_25k",
+   "gt25k",
+   "not_replaced",
+   "unsure"
+  ]
+ },
+ "surprise": {
+  "show": "",
+  "values": [
+   "taxes",
+   "health",
+   "workers_comp",
+   "leave",
+   "turnover",
+   "admin",
+   "none"
+  ]
+ },
+ "ai_check": {
+  "show": "",
+  "values": [
+   "no_ai",
+   "always",
+   "sometimes",
+   "rarely",
+   "unsure"
+  ]
+ },
  "billing": {
   "show": "user",
   "values": [

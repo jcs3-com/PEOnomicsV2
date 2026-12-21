@@ -276,6 +276,8 @@ Not chat history. Not artifacts. When you finish or add work, update this file i
 ## 🔲 Open — prioritized
 
 - [ ] **Rankings refresh** once DOL's 2025 plan-year files are complete (about Nov 2027): rerun `tools/rankings2026/`.
+- [ ] **White paper order (2026-12-21):** lead paper is True Cost of Employment (`/white-paper`, figures from `tools/rankings2026/true_cost.py`); retention is the companion (`/client-retention`); next paper: value of a human in the loop.
+- [ ] **BLS drops workers’ comp from ECEC with December 2026 data:** keep September 2026 as the baseline or adjust.
 - [ ] **White paper 0.2:** add survey results at 100+ responses; academic partner to be confirmed (don't name one on the site before then).
 
 ### P0.1 — owner-only setup (credentials; Claude must not handle them) — step-by-step in `docs/OWNER_SETUP.md`

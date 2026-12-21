@@ -1,4 +1,4 @@
-/* POST /api/survey — anonymous PEO experience survey.
+/* POST /api/survey — anonymous employment-cost and PEO survey.
    Stores allowlisted answer codes and the date in D1 (binding SURVEY_DB).
    Never stores IP, user agent, free text or any contact detail. */
 import { rateLimited } from '../lib/ratelimit.js';
@@ -30,7 +30,7 @@ export async function onRequestPost({ request, env }) {
   if (await rateLimited('survey', request.headers.get('cf-connecting-ip') || '', { limit: 10, windowMs: 60 * 60 * 1000, origin: self })) return out(429, { ok: false });
   if (body.website || !(body.ms > 4000)) return out(201, { ok: true }); // bots: accept, don't store
   try {
-    await env.SURVEY_DB.prepare('INSERT INTO responses (day, version, answers) VALUES (?1, ?2, ?3)').bind(new Date().toISOString().slice(0, 10), '2026-pilot-1', JSON.stringify(a)).run();
+    await env.SURVEY_DB.prepare('INSERT INTO responses (day, version, answers) VALUES (?1, ?2, ?3)').bind(new Date().toISOString().slice(0, 10), '2026-pilot-2', JSON.stringify(a)).run();
   } catch { return out(500, { ok: false }); }
   return out(201, { ok: true });
 }

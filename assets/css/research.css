@@ -6,7 +6,7 @@
 .r-body h2{font-family:var(--f-display);font-weight:500;font-size:28px;line-height:1.2;margin:44px 0 12px;max-width:none;}
 .r-body p,.r-body li{font-size:17px;line-height:1.6;}
 .r-body li{margin-bottom:8px;}
-.r-body ul{padding-left:22px;}
+.r-body ul,.r-body ol{padding-left:22px;}
 .research a:not(.btn-go){color:var(--accent);text-underline-offset:3px;}
 .r-note,.r-body .r-note{font-size:14px;color:var(--muted);}
 .r-table{overflow-x:auto;border:1px solid var(--border);background:var(--bg-elev);margin:18px 0;}

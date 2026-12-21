@@ -7,6 +7,7 @@ from site_chrome import nav, footer, NAV_LINKS
 D = json.loads((ROOT / 'data/peo-rankings-2026.json').read_text())
 E = html.escape
 DATE = '2026-12-21'
+D_HEALTH = json.loads((ROOT / 'data/rates-2026.json').read_text())['health']['sourceUrl']
 
 def page(slug, title, desc, h1, lead, body, crumb, ld='Article'):
     j = json.dumps({'@context': 'https://schema.org', '@type': ld, 'headline' if ld == 'Article' else 'name': title,
@@ -91,9 +92,9 @@ f'''  <div class="r-body">
       <li><strong>ArmHR, InTandem HR, IntelliPro, OnePoint HRO:</strong> no usable client list for one of the two years.</li>
       <li><strong>American One Source, Avalon HR, Erigo:</strong> fewer than 40 clients in the plan, too few to rank.</li>
     </ul>
-    <p>We found no matching PEO plan for the other certified PEOs. PEOs without active IRS certification aren&rsquo;t ranked, though many run plans that appear in our <a href="/white-paper">white paper</a>.</p>
+    <p>We found no matching PEO plan for the other certified PEOs. PEOs without active IRS certification aren&rsquo;t ranked, though many run plans that appear in our <a href="/client-retention">retention study</a>.</p>
     <p><a href="/methodology">How the score works</a> &middot; Think a figure is wrong? <a href="/contact">Send us the filing</a> and we&rsquo;ll correct it.</p>
-    <div class="r-cta"><p><strong>Have you used a PEO, or decided against one?</strong> Our two-minute survey covers what filings can&rsquo;t: price, service and why companies leave.</p><a class="btn-go" href="/survey">Take the survey</a></div>
+    <div class="r-cta"><p><strong>Have you used a PEO, or decided against one?</strong> Our three-minute survey covers what filings can&rsquo;t: price, service and why companies leave.</p><a class="btn-go" href="/survey">Take the survey</a></div>
   </div>''', 'Rankings &middot; December 2026')
 
 # ---------- methodology ----------
@@ -130,8 +131,8 @@ f'''  <div class="r-body">
     <p class="r-note">This page covers rankings only. The Cost Lab&rsquo;s formulas are <a href="/#the-math">on the homepage</a> and its sources are in the <a href="/data-library">data library</a>.</p>
   </div>''', 'Methodology')
 
-# ---------- white paper ----------
-page('white-paper', 'Who stays, who leaves: PEO client retention in federal filings',
+# ---------- companion study: retention ----------
+page('client-retention', 'Who stays, who leaves: PEO client retention in federal filings',
   'A PEOnomics working paper following 30,715 client employers across 134 PEOs. 88.7% stayed from 2023 to 2024. One in five who left turned up at another PEO.',
   'Who stays, <em>who leaves</em>',
   'What federal filings show about client retention across 134 PEOs. A PEOnomics working paper, version 0.1, December 2026.',
@@ -167,11 +168,63 @@ f'''  <div class="r-body">
     </ul>
     <h2>What comes next</h2>
     <p>Filings show who left. They don&rsquo;t show why, or what it cost. Our survey asks owners and managers about billing, renewals, service and reasons for leaving. We&rsquo;ll add the results to the next version.</p>
-    <div class="r-cta"><p><strong>Add your experience.</strong> Anonymous, about two minutes. You don&rsquo;t need to have used a PEO.</p><a class="btn-go" href="/survey">Take the survey</a></div>
+    <div class="r-cta"><p><strong>Add your experience.</strong> Anonymous, about three minutes. You don&rsquo;t need to have used a PEO.</p><a class="btn-go" href="/survey">Take the survey</a></div>
     <h2>Data and method</h2>
     <p>Sources: Labor Department <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets">Form 5500 datasets</a> for 2023 and 2024, downloaded December 21, 2026. We used plans marked as PEO plans whose sponsors are in business-service industries. Clients were matched by employer tax ID. A client counts as kept if it had a balance in any of the same PEO&rsquo;s plans at the end of 2024. Ranges for the overall rate and size gap come from resampling whole PEOs. We excluded Justworks, whose 2023 list was incomplete.</p>
-    <p class="r-note">Cite as: PEOnomics (2026). <em>Who stays, who leaves: PEO client retention in federal filings.</em> Working paper 0.1. https://peonomics.com/white-paper</p>
-    <p><a href="/peo-rankings">See how individual PEOs ranked</a></p>
+    <p class="r-note">Cite as: PEOnomics (2026). <em>Who stays, who leaves: PEO client retention in federal filings.</em> Working paper 0.1. https://peonomics.com/client-retention</p>
+    <p><a href="/peo-rankings">See how individual PEOs ranked</a> &middot; <a href="/white-paper">Read the main paper, The true cost of employment</a></p>
+  </div>''', 'Companion study &middot; Working draft')
+
+# ---------- white paper: true cost ----------
+BLS = 'https://www.bls.gov/news.release/pdf/ecec.pdf'
+page('white-paper', 'The true cost of employment',
+  'What an employee really costs beyond salary. Small businesses add about 35 cents to every dollar of wages, before admin time and turnover. A PEOnomics working paper.',
+  'The true cost <em>of employment</em>',
+  'What an employee costs beyond the salary, what can be measured, and what still can&rsquo;t. A PEOnomics working paper, version 0.1, December 2026.',
+f'''  <div class="r-body">
+    <div class="r-stats">
+      <div><b>35&cent;</b><span>added to each $1 of wages at workplaces with fewer than 50 people</span></div>
+      <div><b>$9,306</b><span>more a year when a small-firm employee takes family health coverage instead of single</span></div>
+      <div><b>9&times;</b><span>gap between Nebraska and Nevada in unemployment tax on the same $50,000 job</span></div>
+    </div>
+    <h2>The question</h2>
+    <p>Ask an owner what an employee costs and you&rsquo;ll often hear the salary. The real figure has four layers, and only the first is on the offer letter.</p>
+    <ol>
+      <li><strong>Pay.</strong> Wages and salary.</li>
+      <li><strong>What the law requires.</strong> Social Security, Medicare, unemployment tax and workers&rsquo; compensation.</li>
+      <li><strong>What it takes to compete.</strong> Health insurance, paid leave, retirement, overtime and bonuses.</li>
+      <li><strong>What nobody bills you for.</strong> Time spent on payroll and HR, replacing people who leave, and fixing mistakes.</li>
+    </ol>
+    <p>Federal data covers the first three well. The fourth is mostly guesswork, and that is the gap we want to fill.</p>
+    <h2>Finding 1: small employers add 35 cents to each dollar of wages</h2>
+    {table(({1,2,3,4}, ['Cost per hour worked', '1&ndash;49 workers', '50&ndash;99', '100&ndash;499', '500 or more']), [['Wages and salaries','$28.03','$30.33','$33.94','$44.24'],['Required by law','$2.99','$3.15','$3.46','$4.41'],['Health and other insurance','$2.35','$3.03','$4.05','$6.55'],['Paid leave','$2.33','$2.74','$3.85','$6.20'],['Overtime and bonuses','$1.24','$1.30','$1.84','$3.69'],['Retirement','$0.88','$1.13','$1.64','$3.24'],['<strong>Total</strong>','<strong>$37.82</strong>','<strong>$41.68</strong>','<strong>$48.79</strong>','<strong>$68.33</strong>'],['<strong>Added to each $1 of wages</strong>','<strong>35&cent;</strong>','<strong>37&cent;</strong>','<strong>44&cent;</strong>','<strong>54&cent;</strong>']])}
+    <p class="r-note">Private industry, September 2026, by workplace size. Source: <a href="{BLS}">Bureau of Labor Statistics</a>. Parts may not add up exactly because of rounding.</p>
+    <p>The law takes about the same share everywhere, 10 to 11 cents per dollar. Almost all the difference comes from benefits. Small employers spend 8 cents per dollar on insurance, against 15 cents at the largest workplaces.</p>
+    <p>That makes a small company&rsquo;s cost look lower, but it&rsquo;s also what the company is up against when it hires. The mix of industries differs by size too, so size isn&rsquo;t the whole story.</p>
+    <h2>Finding 2: the same salary can cost very different amounts</h2>
+    <p>Take two people at a company with fewer than 50 employees, both earning $50,000. One takes single health coverage and one takes family coverage. On average the employer pays $7,110 a year for the first and $16,416 for the second. That $9,306 gap is almost a fifth of the salary, and it&rsquo;s decided after the offer is accepted.</p>
+    <p class="r-note">Employer share of premiums, private sector, 2025. Source: <a href="{D_HEALTH}">AHRQ Medical Expenditure Panel Survey</a>.</p>
+    <h2>Finding 3: where you hire changes the tax bill</h2>
+    <p>Social Security and Medicare cost an employer $3,825 on a $50,000 salary in every state. Unemployment tax doesn&rsquo;t work that way. For a new employer in 2026, state and federal unemployment tax on that job runs from about $154 in Nebraska to $1,381 in Nevada. The middle state is about $350.</p>
+    <p>These taxes stop at a wage cap, so they weigh most on lower-paid jobs. In the middle state, payroll taxes come to 8.8% of a $30,000 salary but 8.0% of a $100,000 one.</p>
+    <p class="r-note">New-employer rates. An established company pays its own experience rate. Rates and sources for each state are on our <a href="/states/">state pages</a>.</p>
+    <h2>Finding 4: the fourth layer has no good number</h2>
+    <p>The best-known figure for in-house HR and payroll cost comes from a 2011 PwC study sponsored by ADP, which sells payroll services. It covered 279 organizations. We found nothing newer that breaks this out well for small companies, so we leave it out of the total and don&rsquo;t guess.</p>
+    <p>That means the 35 cents is a floor. Admin time, turnover and mistakes come on top.</p>
+    <h2>What the survey will add</h2>
+    <p>We&rsquo;re asking owners and managers how many hours HR paperwork takes, what it cost to replace the last person who left, and how much they add to salary when they budget for a hire. The main test is simple: do small employers budget for the 35 cents they actually spend?</p>
+    <div class="r-cta"><p><strong>What does an employee cost you?</strong> Anonymous, about three minutes.</p><a class="btn-go" href="/survey">Take the survey</a></div>
+    <h2>Limits</h2>
+    <ul>
+      <li>These are averages. Your costs depend on your industry, state, claims history and benefits.</li>
+      <li>The size figures describe workplaces, not companies. A branch of a big firm can count as small.</li>
+      <li>The federal data is from different years: pay and benefits from 2026, health premiums from 2025.</li>
+      <li>Starting with December 2026 data, BLS will drop workers&rsquo; compensation from this series. Later totals won&rsquo;t compare directly with these.</li>
+      <li>This is a working paper. It hasn&rsquo;t been peer reviewed.</li>
+    </ul>
+    <h2>Use it</h2>
+    <p>The <a href="/#cost-lab">Cost Lab</a> runs these layers on your own numbers. Our companion study, <a href="/client-retention">Who stays, who leaves</a>, follows 30,715 companies that outsourced part of this work to a PEO.</p>
+    <p class="r-note">Cite as: PEOnomics (2026). <em>The true cost of employment.</em> Working paper 0.1. https://peonomics.com/white-paper</p>
   </div>''', 'White paper &middot; Working draft')
 
 # ---------- survey ----------
@@ -181,6 +234,13 @@ Q = [
  ('role', 'What is your role?', '', [('owner','Owner or executive'),('finance','Finance'),('hr','HR or people operations'),('operations','Operations or office management'),('other','Something else')]),
  ('headcount', 'How many employees does your company have?', '', [('1_9','1&ndash;9'),('10_24','10&ndash;24'),('25_49','25&ndash;49'),('50_99','50&ndash;99'),('100_249','100&ndash;249'),('250_plus','250 or more')]),
  ('industry', 'What industry are you in?', '', [('professional','Professional or office'),('construction','Construction or trades'),('hospitality','Restaurants or hospitality'),('retail','Retail or services'),('health','Health care'),('nonprofit','Nonprofit or education'),('manufacturing','Manufacturing or logistics'),('tech','Technology'),('other','Something else')]),
+ ('hr_hours', 'In a typical week, how many hours does your company spend on payroll, benefits and HR paperwork?', '', [('lt2','Less than 2'),('2_5','2&ndash;5'),('6_10','6&ndash;10'),('11_20','11&ndash;20'),('gt20','More than 20'),('unsure','Not sure')]),
+ ('budget_load', 'When you budget for a new hire, how much do you add on top of salary?', '', [('none','Nothing, just the salary'),('lt10','Less than 10%'),('10_20','10&ndash;20%'),('21_30','21&ndash;30%'),('31_40','31&ndash;40%'),('gt40','More than 40%'),('unsure','Not sure')]),
+ ('health', 'Does your company pay toward employee health insurance?', '', [('most','Yes, half or more of the cost'),('some','Yes, less than half'),('no','No'),('unsure','Not sure')]),
+ ('left', 'How many people left your company in the past 12 months?', '', [('0','None'),('1_2','1&ndash;2'),('3_5','3&ndash;5'),('6_10','6&ndash;10'),('gt10','More than 10'),('unsure','Not sure')]),
+ ('replace', 'What did it cost to replace the last person who left? Include hiring, training and lost work.', '', [('lt1k','Less than $1,000'),('1k_5k','$1,000&ndash;$5,000'),('5k_10k','$5,001&ndash;$10,000'),('10k_25k','$10,001&ndash;$25,000'),('gt25k','More than $25,000'),('not_replaced','We haven&rsquo;t replaced anyone'),('unsure','Not sure')]),
+ ('surprise', 'Which cost beyond pay is hardest to predict?', '', [('taxes','Payroll taxes'),('health','Health insurance'),('workers_comp','Workers&rsquo; compensation'),('leave','Paid leave'),('turnover','Turnover'),('admin','Admin time and compliance'),('none','None of these')]),
+ ('ai_check', 'When your company uses AI for work, does a person check the result?', '', [('no_ai','We don&rsquo;t use AI'),('always','Always'),('sometimes','Sometimes'),('rarely','Rarely or never'),('unsure','Not sure')]),
  ('billing', 'How does or did the PEO charge you?', 'user', [('percent','A percentage of payroll'),('pepm','A flat fee per employee'),('mix','A mix'),('unsure','Not sure')]),
  ('itemized', 'Can or could you see the PEO&rsquo;s own fee on the invoice?', 'user', [('yes','Yes, clearly'),('partly','Partly'),('no','No')]),
  ('tenure', 'How long have you been, or were you, with the PEO?', 'user', [('lt1','Less than a year'),('1_2','1&ndash;2 years'),('3_5','3&ndash;5 years'),('gt5','More than 5 years')]),
@@ -194,10 +254,10 @@ def q(i, x):
     k, label, show, opts = x
     o = ''.join(f'<label><input type="radio" name="{k}" value="{v}"{" required" if not show else ""}> {t}</label>' for v, t in opts)
     return f'<fieldset data-show="{show}"{" hidden" if show else ""}><legend>{label}</legend><div class="opts">{o}</div></fieldset>'
-page('survey', 'PEO experience survey',
-  'A two-minute anonymous survey for business owners and managers on PEO pricing, renewals, service and why companies stay or leave.',
-  'Your side <em>of the story</em>',
-  'Two minutes, anonymous, no email. For owners and managers at U.S. companies, whether or not you&rsquo;ve used a PEO.',
+page('survey', 'What does an employee really cost?',
+  'A three-minute anonymous survey for business owners and managers on the hidden costs of employing people, and on using a PEO.',
+  'What does an employee <em>really cost?</em>',
+  'Three minutes, anonymous, no email. For owners and managers at U.S. companies, whether or not you&rsquo;ve used a PEO.',
 f'''  <div class="r-body">
     <form id="survey" class="r-form" novalidate>
       {"".join(q(i, x) for i, x in enumerate(Q))}
@@ -207,7 +267,7 @@ f'''  <div class="r-body">
       <button class="btn-go" type="submit">Submit answers</button>
       <p id="s-msg" class="r-msg" role="alert"></p>
     </form>
-    <div id="s-done" hidden tabindex="-1"><h2>Thank you. Your answers are in.</h2><p>We&rsquo;ll publish the results in the next version of the <a href="/white-paper">white paper</a>.</p><p>While you&rsquo;re here, you can <a href="/compare">compare PEO quotes</a> or see <a href="/peo-rankings">which PEOs keep their clients</a>.</p></div>
+    <div id="s-done" hidden tabindex="-1"><h2>Thank you. Your answers are in.</h2><p>We&rsquo;ll publish the results in the next version of the <a href="/white-paper">white paper</a>.</p><p>While you&rsquo;re here, you can <a href="/#cost-lab">work out your own employer costs</a> or <a href="/compare">compare PEO quotes</a>.</p></div>
   </div>
   <script src="/assets/js/survey.js" defer></script>''', 'Survey', 'WebPage')
 

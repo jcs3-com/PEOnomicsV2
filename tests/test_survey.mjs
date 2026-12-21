@@ -1,5 +1,5 @@
 import assert from 'node:assert'; import { onRequestPost, clean } from '../functions/api/survey.js';
-const base = { status:'never', role:'owner', headcount:'10_24', industry:'tech', state:'MD' };
+const base = { status:'never', role:'owner', headcount:'10_24', industry:'tech', state:'MD', hr_hours:'2_5', budget_load:'10_20', health:'most', left:'0', replace:'not_replaced', surprise:'health', ai_check:'always' };
 const former = { ...base, status:'former', billing:'percent', itemized:'no', tenure:'1_2', renewal:'up_10_plus', service:'2', reason:'cost', next:'another_peo' };
 assert(clean(base)); assert(clean(former)); assert(!clean({ ...base, reason:'cost' })); assert(!clean({ ...base, email:'x' })); assert(!clean({ ...base, state:'ZZ' })); assert(!clean({ status:'never' }));
 const rows=[]; const env={ SURVEY_DB:{ prepare:()=>({ bind:(...a)=>({ run:async()=>rows.push(a) }) }) } };
