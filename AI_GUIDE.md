@@ -34,7 +34,7 @@ site in any chat. Read this file *first*, before touching anything.
 
 ## 0a. Style (owner direction, 2026-12-21) — overrides older style notes below
 
-The homepage sets the look: `assets/css/home.css`, loaded last on `/`. The other pages use `assets/css/plain.css` until they are redesigned.
+The homepage sets the look: `assets/css/home.css`, loaded last on `/`. Other pages load `assets/css/pages.css` after `plain.css`, added by `dress()` in `tools/site_chrome.py`, with one layout per kind of page: guide (navy header, side headings), data (full-width tables), tool (green workspace).
 - **`/survey` is a survey, not a template.** The owner rejected making other pages look like it. Lay out each page for its own job. Leave the survey as it is.
 - Palette: navy #11233A, green #1E6B52, off-white #F6F7F3/#FDFDFB, amber #C9962F, pale green #E2EDE7/#A9CDBD. Layered wave dividers (`.wv`). Yellow and pink were tried and rejected.
 - Homepage type: Archivo (condensed headings), Nanum Pen Script only for the pen notes on the example invoice.
