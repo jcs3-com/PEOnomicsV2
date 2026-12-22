@@ -3,7 +3,7 @@
 import json, re, html, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'tools'))
-from site_chrome import nav, footer, NAV_LINKS
+from site_chrome import nav, footer, NAV_LINKS, dress
 D = json.loads((ROOT / 'data/peo-rankings-2026.json').read_text())
 E = html.escape
 DATE = '2026-12-21'
@@ -56,9 +56,15 @@ def table(head, rows, cls=''):
     return f'<div class="r-table"><table class="{cls}"><thead><tr>{h}</tr></thead><tbody>{b}</tbody></table></div>'
 
 # ---------- rankings ----------
+def rng(r, lo=60):
+    p = lambda v: max(0, (v - lo) / (100 - lo) * 100)
+    a, z = p(r['range_low']), p(r['range_high'])
+    return (f'<span class="rg" aria-hidden="true" style="--avg:{p(D["pooled_retention_pct"]):.1f}%"><i style="left:{a:.1f}%;width:{z - a:.1f}%"></i><b style="left:{p(r["retention_pct"]):.1f}%"></b></span>'
+            f"{r['range_low']:.0f}&ndash;{r['range_high']:.0f}%")
+
 T = {'above': 'Above', 'in line': 'In line', 'below': 'Below'}
 rows = [[r['rank'], f"<strong>{E(r['peo'])}</strong><small>{r['plan_state']}</small>", f"{r['retention_pct']:.1f}%",
-         f"{r['range_low']:.0f}&ndash;{r['range_high']:.0f}%", f"<span class='t {r['tier'][:2]}'>{T[r['tier']]}</span>", f"{r['clients_2023']:,}",
+         rng(r), f"<span class='t {r['tier'][:2]}'>{T[r['tier']]}</span>", f"{r['clients_2023']:,}",
          f"{r['late_2023_pct']:.2f}% / {r['late_2024_pct']:.2f}%", f"<strong>{r['score']:.1f}</strong>"] for r in D['rows']]
 page('peo-rankings', 'PEO rankings 2026: which PEOs keep their clients',
   '29 IRS-certified PEOs ranked on client retention and on-time retirement deposits, from federal filings. Includes regional PEOs, not just national names.',
@@ -281,4 +287,4 @@ for f in [*ROOT.glob('*.html'), *ROOT.glob('states/*.html')]:
         a = re.search(r'href="([^"]+)" class="is-active"', m.group())
         s = s[:m.start()] + nav(a.group(1) if a else '') + s[m.end():]
     s = re.sub(r'<footer class="footer">.*?</footer>', lambda _: footer(), s, flags=re.S)
-    f.write_text(s)
+    f.write_text(dress(str(f.relative_to(ROOT))[:-5], s))

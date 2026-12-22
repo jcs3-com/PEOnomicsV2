@@ -1,0 +1,56 @@
+/* Inner pages. Same palette and type as the homepage; one layout per kind of page:
+   guide = navy header, side headings beside the text; data = full-width tables; tool = green workspace.
+   Added to pages by dress() in tools/site_chrome.py. Not used by / or /survey. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap');
+.pg{--ink1:#11233A;--pale:#E2EDE7;--f-body:'Archivo',Arial,sans-serif;--f-display:var(--f-body);--f-mono:var(--f-body);--bg:#FDFDFB;background:#FDFDFB;overflow-x:clip;}
+.pg .nav{background:#F6F7F3;border:0;position:static;}.pg .nav-inner{max-width:1160px;padding:18px 28px;}.pg .nav-logo{font-size:23px;font-weight:800;font-stretch:80%;}
+.pg h1,.pg .content-hero h1{font-size:56px;line-height:1.02;font-weight:800;font-stretch:78%;letter-spacing:-.012em;max-width:15em;margin:0 0 18px;}
+.pg h2,.pg .prose h2,.pg .r-body h2,.pg .section h2{font-size:29px;line-height:1.12;font-weight:750;font-stretch:84%;margin:44px 0 12px;}
+.pg .hero-sub,.pg .r-lead,.pg .lead{font-size:20px;line-height:1.45;max-width:36em;}
+.pg .btn-go{background:#1E6B52;color:#fff;}.pg .btn-go:hover{background:#14503D;}
+.wv{display:block;width:100%;height:130px;}
+/* footer */
+.pg>.wv{margin-top:56px;background:#FDFDFB;}
+.pg .footer{max-width:none;margin:0;border:0;background:#11233A;color:#F6F7F3;padding:26px max(28px,calc(50vw - 552px)) 48px;}
+.pg .footer a,.pg .footer .footer-brand,.pg .footer .footer-disclosure,.pg .footer div{color:#F6F7F3;}.pg .footer .footer-disclosure{border-color:#3A5069;}.pg .footer .footer-brand{font-size:20px;font-weight:800;font-stretch:80%;}.pg .footer .footer-brand .accent{color:#A9CDBD;}
+.pg .footer a:focus-visible{outline-color:#C9962F;}
+
+/* guide */
+.pg-guide .research{max-width:none;padding:0;}
+.pg-guide .r-head,.pg-guide .content-hero{background:#11233A;max-width:none;margin:0 0 20px;padding:56px 0 150px;position:relative;}
+.pg-guide .r-head>:not(.wv),.pg-guide .content-hero-inner>:not(.wv){margin-left:max(28px,calc(50vw - 552px));margin-right:28px;}
+.pg-guide .content-hero-inner{max-width:none;padding:0;margin:0;}
+.pg-guide .r-head h1,.pg-guide .r-lead,.pg-guide .content-hero h1,.pg-guide .content-hero .lead,.pg-guide .lead a{color:#FDFDFB;}
+.pg-guide .r-head .wv,.pg-guide .content-hero .wv{position:absolute;left:0;right:0;bottom:-1px;margin:0;}
+.pg-guide .container,.pg-guide .r-body,.pg-guide .r-wide{max-width:1160px;margin-left:auto;margin-right:auto;padding-left:28px;padding-right:28px;}
+.pg-guide .prose,.pg-guide .r-body,.pg-guide .prose-narrow{display:grid;grid-template-columns:290px minmax(0,1fr);column-gap:64px;max-width:1160px;}
+.pg-guide .prose>*,.pg-guide .r-body>*,.pg-guide .prose-narrow>*{grid-column:2;max-width:680px;min-width:0;}
+.pg-guide .prose>h2,.pg-guide .r-body>h2,.pg-guide .prose-narrow>h2{grid-column:1;margin:34px 0 0;font-size:25px;}
+.pg-guide .prose>h2+*,.pg-guide .r-body>h2+*,.pg-guide .prose-narrow>h2+*{margin-top:34px;}
+.pg-guide .prose>.calc-block,.pg-guide .r-body>.r-table,.pg-guide .r-body>.r-stats{max-width:none;}
+.pg-guide .r-stats b{font-size:48px;font-weight:800;font-stretch:80%;color:#1E6B52;}.pg-guide .r-stats{margin-bottom:14px;}
+.pg-guide .prose-narrow{padding:0 28px!important;}.pg-guide main.section{padding:56px 0 0;}
+.pg-guide .prose-narrow>h1{grid-column:1/3;}.pg-guide .prose-narrow>.wv{display:none;}
+.pg-guide .contact-plain{max-width:600px;}
+/* data */
+.pg-data .research{max-width:1160px;padding:52px 28px 0;}.pg-data .section{padding:52px 28px 0;}.pg-data .section .shell{max-width:1104px;}
+.pg-data table{font-size:16px;}.pg-data .r-table,.pg-data .compare-scroll{border:0;background:none;}.pg-data .data-table thead th,.pg-data .r-table th{border-bottom:2px solid #11233A!important;}
+.pg-data tbody tr:nth-child(odd){background:none!important;}.pg-data tbody td,.pg-data tbody th{border-bottom:1px solid #D8DAD2!important;}.pg-data tbody tr:hover{background:#E2EDE7!important;}
+.pg-data .r-points{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:30px 0 20px;}.pg-data .r-points li{margin:0;padding-top:12px;border-top:2px solid #1E6B52;}.pg-data .r-points strong{display:block;font-size:19px;line-height:1.25;margin-bottom:6px;}
+.pg-data .r-body{max-width:none;}.pg-data .r-body>p,.pg-data .r-body>ul:not(.r-points){max-width:720px;}
+.rg{display:inline-block;position:relative;width:150px;height:14px;vertical-align:-2px;margin-right:14px;background:linear-gradient(#11233A,#11233A) var(--avg) 0/1.5px 100% no-repeat;}
+.rg i{position:absolute;top:2px;height:10px;background:#A9CDBD;}.rg b{position:absolute;top:1px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#1E6B52;}
+.r-table td:has(.rg){white-space:nowrap;}
+/* tool */
+.pg-tool main.section{background:#E2EDE7;padding:52px 28px 64px;}.pg-tool .section .shell{max-width:1104px;}.pg-tool>.wv{margin-top:0;background:#E2EDE7;}
+.pg-tool .panel,.pg-tool .ledger,.pg-tool .compare-card,.pg-tool .quote-drop{background:#fff;border-color:transparent;}
+.pg-tool .quote-drop{border:2px dashed #1E6B52;padding:44px 24px;}
+.pg-tool .field input,.pg-tool .field select{background:#FDFDFB;border-color:#A9B5AE;}
+@media(max-width:860px){.pg h1,.pg .content-hero h1{font-size:42px;}.pg .hero-sub,.pg .r-lead,.pg .lead{font-size:18px;}.wv{height:80px;}
+.pg-guide .prose,.pg-guide .r-body,.pg-guide .prose-narrow{display:block;}.pg-guide .prose>h2,.pg-guide .r-body>h2,.pg-guide .prose-narrow>h2{margin:36px 0 10px;}.pg-guide .prose>h2+*,.pg-guide .r-body>h2+*,.pg-guide .prose-narrow>h2+*{margin-top:0;}
+.pg-guide .r-head,.pg-guide .content-hero{padding:36px 0 100px;}.pg-data .r-points{grid-template-columns:1fr;gap:20px;}}
+@media(max-width:640px){.pg .nav-inner{padding:14px 18px;}.pg-guide .container,.pg-guide .r-body,.pg-guide .r-wide{padding-left:18px;padding-right:18px;}.pg-guide .prose-narrow{padding:0 18px!important;}
+.pg-guide .r-head>:not(.wv),.pg-guide .content-hero-inner>:not(.wv){margin-left:18px;margin-right:18px;}.pg-data .research,.pg-data .section,.pg-tool main.section{padding:34px 18px 40px;}.pg .footer{padding-left:18px;padding-right:18px;}.rg{width:90px;}}
+@media print{.wv{display:none;}.pg .footer{background:none;color:#000;}}
+.pg h1{max-width:18em;}.pg .panel h2,.pg .panel h3:first-child,.pg .calc-block h3{margin-top:0;}.pg .panel{padding:26px;}
+.pg-tool .quote-drop+*{margin-top:18px;}.pg-data .r-wide{margin-left:0;margin-right:0;max-width:none;}.pg-data .compare-scroll+*{margin-top:18px;}
