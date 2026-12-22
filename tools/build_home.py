@@ -24,4 +24,8 @@ for n,v in(('ranking',chart),('states','<ul class="fs-grid">'+''.join(cells)+'</
     h,c=re.subn(rf'(?s)(<!-- home:{n} -->).*?(<!-- /home:{n} -->)',lambda m:m[1]+v+m[2],h); assert c==1,n
 waves=iter((WAVE_HEAD,WAVE_FOOT))
 h,c=re.subn(r'(?s)<svg class="wv".*?</svg>',lambda m:next(waves),h); assert c==2
+adp=next(r['rank'] for r in rows if r['peo'].startswith('ADP')); suf=lambda n:'th' if n%100 in(11,12,13) else {1:'st',2:'nd',3:'rd'}.get(n%10,'th')
+for a,b in((r'We tracked [\d,]+ employers',f"We tracked {rk['clients']:,} employers"),(r'On average, [\d.]+% were',f"On average, {rk['pooled_retention_pct']}% were"),(r'ADP TotalSource came \w+ of \d+',f'ADP TotalSource came {adp}{suf(adp)} of {len(rows)}'),(r'See all \d+',f'See all {len(rows)}')):
+    h,c=re.subn(a,b,h); assert c==1,a
 p.write_text(h)
+q=R/'insights.html'; t=q.read_text(); t,c=re.subn(r'\d+ certified PEOs, from',f'{len(rows)} certified PEOs, from',t); assert c==1; q.write_text(t)

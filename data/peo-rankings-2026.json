@@ -2,8 +2,8 @@
  "edition": "2026",
  "published": "2026-12-21",
  "pooled_retention_pct": 88.5,
- "clients": 23020,
- "kept": 20363,
+ "clients": 23152,
+ "kept": 20481,
  "sources": {
   "irs_list": "2026-08-07",
   "form5500_file": "2026-11-25",
@@ -225,6 +225,20 @@
   },
   {
    "rank": 16,
+   "peo": "XcelHR",
+   "plan_state": "MD",
+   "clients_2023": 132,
+   "clients_kept": 118,
+   "retention_pct": 89.4,
+   "range_low": 83.0,
+   "range_high": 93.6,
+   "tier": "in line",
+   "late_2023_pct": 0.0,
+   "late_2024_pct": 0.0,
+   "score": 61.5
+  },
+  {
+   "rank": 17,
    "peo": "Resourcing Edge",
    "plan_state": "TX",
    "clients_2023": 446,
@@ -238,7 +252,7 @@
    "score": 57.3
   },
   {
-   "rank": 17,
+   "rank": 18,
    "peo": "DecisionHR",
    "plan_state": "FL",
    "clients_2023": 200,
@@ -252,7 +266,7 @@
    "score": 55.0
   },
   {
-   "rank": 18,
+   "rank": 19,
    "peo": "Abel HR",
    "plan_state": "NJ",
    "clients_2023": 64,
@@ -266,7 +280,7 @@
    "score": 54.0
   },
   {
-   "rank": 19,
+   "rank": 20,
    "peo": "TriNet",
    "plan_state": "CA",
    "clients_2023": 7709,
@@ -280,7 +294,7 @@
    "score": 51.7
   },
   {
-   "rank": 20,
+   "rank": 21,
    "peo": "LBMC Employment Partners",
    "plan_state": "TN",
    "clients_2023": 114,
@@ -294,7 +308,7 @@
    "score": 51.3
   },
   {
-   "rank": 21,
+   "rank": 22,
    "peo": "GMS",
    "plan_state": "OH",
    "clients_2023": 616,
@@ -308,7 +322,7 @@
    "score": 51.2
   },
   {
-   "rank": 22,
+   "rank": 23,
    "peo": "Concurrent HRO",
    "plan_state": "CO",
    "clients_2023": 68,
@@ -322,7 +336,7 @@
    "score": 51.0
   },
   {
-   "rank": 23,
+   "rank": 24,
    "peo": "CoAdvantage",
    "plan_state": "FL",
    "clients_2023": 1322,
@@ -336,7 +350,7 @@
    "score": 50.1
   },
   {
-   "rank": 24,
+   "rank": 25,
    "peo": "Lever1",
    "plan_state": "KS",
    "clients_2023": 46,
@@ -350,7 +364,7 @@
    "score": 48.5
   },
   {
-   "rank": 25,
+   "rank": 26,
    "peo": "ADP TotalSource",
    "plan_state": "FL",
    "clients_2023": 6411,
@@ -364,7 +378,7 @@
    "score": 45.5
   },
   {
-   "rank": 26,
+   "rank": 27,
    "peo": "Syndeo",
    "plan_state": "KS",
    "clients_2023": 45,
@@ -375,10 +389,10 @@
    "tier": "in line",
    "late_2023_pct": 1.1,
    "late_2024_pct": 0.0,
-   "score": 40.2
+   "score": 40.3
   },
   {
-   "rank": 27,
+   "rank": 28,
    "peo": "Staff Management",
    "plan_state": "IL",
    "clients_2023": 42,
@@ -392,7 +406,7 @@
    "score": 39.1
   },
   {
-   "rank": 28,
+   "rank": 29,
    "peo": "Aspen HR",
    "plan_state": "FL",
    "clients_2023": 74,
@@ -406,7 +420,7 @@
    "score": 34.7
   },
   {
-   "rank": 29,
+   "rank": 30,
    "peo": "Choice Employer Solutions",
    "plan_state": "FL",
    "clients_2023": 42,

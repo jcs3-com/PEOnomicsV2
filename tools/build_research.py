@@ -63,17 +63,20 @@ def rng(r, lo=60):
             f"{r['range_low']:.0f}&ndash;{r['range_high']:.0f}%")
 
 T = {'above': 'Above', 'in line': 'In line', 'below': 'Below'}
+def nth(b):
+    n = next(r['rank'] for r in D['rows'] if r['peo'].startswith(b))
+    return f"{n}{'th' if n % 100 in (11, 12, 13) else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 rows = [[r['rank'], f"<strong>{E(r['peo'])}</strong><small>{r['plan_state']}</small>", f"{r['retention_pct']:.1f}%",
          rng(r), f"<span class='t {r['tier'][:2]}'>{T[r['tier']]}</span>", f"{r['clients_2023']:,}",
          f"{r['late_2023_pct']:.2f}% / {r['late_2024_pct']:.2f}%", f"<strong>{r['score']:.1f}</strong>"] for r in D['rows']]
 page('peo-rankings', 'PEO rankings 2026: which PEOs keep their clients',
-  '29 IRS-certified PEOs ranked on client retention and on-time retirement deposits, from federal filings. Includes regional PEOs, not just national names.',
+  f'{len(D["rows"])} IRS-certified PEOs ranked on client retention and on-time retirement deposits, from federal filings. Includes regional PEOs, not just national names.',
   'PEO rankings by client retention',
-  f'29 IRS-certified PEOs, ranked on what they file with the federal government. We followed {D["clients"]:,} client employers from 2023 to 2024 to see who stayed.',
+  f'{len(D["rows"])} IRS-certified PEOs, ranked on what they file with the federal government. We followed {D["clients"]:,} client employers from 2023 to 2024 to see who stayed.',
 f'''  <div class="r-body">
     <ul class="r-points">
       <li><strong>Mid-size and regional PEOs fill the top of the list.</strong> SWBC, Engage, Alcott, Axcet and Questco lead it.</li>
-      <li><strong>The biggest names sit in the middle or lower.</strong> Oasis (Paychex) is 14th, TriNet 19th and ADP TotalSource 25th.</li>
+      <li><strong>The biggest names sit in the middle or lower.</strong> Oasis (Paychex) is {nth('Oasis')}, TriNet {nth('TriNet')} and ADP TotalSource {nth('ADP')}.</li>
       <li><strong>Read the range, not just the rank.</strong> PEOs with similar scores are close to tied, and small PEOs have wide ranges.</li>
     </ul>
   </div>
