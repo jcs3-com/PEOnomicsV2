@@ -3,7 +3,7 @@
    Added to pages by dress() in tools/site_chrome.py. Not used by / or /survey. */
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap');
 .pg{--ink1:#11233A;--pale:#E2EDE7;--f-body:'Archivo',Arial,sans-serif;--f-display:var(--f-body);--f-mono:var(--f-body);--bg:#FDFDFB;background:#FDFDFB;overflow-x:clip;}
-.pg .nav{background:#F6F7F3;border:0;position:static;}.pg .nav-inner{max-width:1160px;padding:18px 28px;}.pg .nav-logo{font-size:23px;font-weight:800;font-stretch:80%;}
+.pg .nav{background:#F6F7F3;border:0;position:relative;z-index:50;}.pg .nav-inner{max-width:1160px;padding:18px 28px;}.pg .nav-logo{font-size:23px;font-weight:800;font-stretch:80%;}
 .pg h1,.pg .content-hero h1{font-size:56px;line-height:1.02;font-weight:800;font-stretch:78%;letter-spacing:-.012em;max-width:15em;margin:0 0 18px;}
 .pg h2,.pg .prose h2,.pg .r-body h2,.pg .section h2{font-size:29px;line-height:1.12;font-weight:750;font-stretch:84%;margin:44px 0 12px;}
 .pg .hero-sub,.pg .r-lead,.pg .lead{font-size:20px;line-height:1.45;max-width:36em;}

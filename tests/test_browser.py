@@ -86,6 +86,13 @@ with sync_playwright() as p:
         check(pg.locator('label[for=state]').inner_text().startswith('State') and pg.locator('#labForm select').count() == 2, f'{name}: single geo selector')
         check(pg.locator('#currentTotal').inner_text() == '$346,665' and pg.locator('#delta').inner_text() == '+$48,000', f'{name}: default totals (2026 data: MD, 25 EEs, office) {pg.locator("#currentTotal").inner_text()}')
         check(pg.locator('h1').count() == 1, f'{name}: one h1 on home')
+        # ---- phone menu opens in front of the page (2026-12-21) ----
+        if w < 1000:
+            for path in ('/peo-rankings.html', '/white-paper.html', '/compare.html', '/'):
+                pg.goto(BASE + path); pg.click('.nav-menu summary')
+                hidden = pg.evaluate("[...document.querySelectorAll('.nav-menu li a')].filter(a=>{const r=a.getBoundingClientRect(),e=document.elementFromPoint(r.x+20,r.y+r.height/2);return !(e&&a.contains(e))}).length")
+                check(hidden == 0, f'{name}: menu links tappable on {path} ({hidden} covered)')
+            pg.wait_for_function("document.querySelectorAll('#state option').length>1"); pg.click('.nav-menu summary')
         # ---- first screen: headline + quote link; cost detail folded until asked for (2026-12-21) ----
         cta = pg.locator('.fh .fb').bounding_box()
         check(cta and cta['y'] + cta['height'] <= pg.viewport_size['height'], f'{name}: compare link on first screen')

@@ -53,3 +53,11 @@
 .front .nav-logo .accent{color:#1E6B52;}.front .btn-go{background:#1E6B52;}.fr-track b{background:#1E6B52;}
 .fg{background:linear-gradient(#FDFDFB 0 100px,#11233A 100px);}.fg .wv{margin-bottom:34px;background:#FDFDFB;}.fs{padding-bottom:36px;}
 @media(max-width:980px){.fh-grid{padding-bottom:70px;}.inv{margin-bottom:-40px;}.fr{padding-top:84px;}.wv{height:90px;}}
+/* The nav must sit above the page, or the phone menu opens behind it. */
+.front .nav{position:relative;z-index:50;}
+/* Phone and tablet: wave between the headline and the invoice, so the invoice doesn't cover it. */
+@media(max-width:980px){.fh{display:flex;flex-direction:column;background:#FDFDFB;}.fh-grid{display:contents;}
+.fh-copy{order:1;background:var(--ink1);padding:20px 28px 4px;}.fh-copy .fh-small{margin-bottom:0;}
+.fh .wv{order:2;position:static;height:110px;background:var(--ink1);}
+.inv{order:3;margin:22px 28px 0;box-shadow:0 0 0 1px var(--line),0 18px 30px -18px rgba(23,28,61,.45);}.fr{padding-top:64px;}}
+@media(max-width:640px){.fh-copy{padding:12px 18px 0;}.inv{margin:16px 18px 0;}}
