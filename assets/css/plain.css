@@ -64,3 +64,5 @@ th,dt,label,small,.contact-label,.related-tag,[class*="label"],[class*="stat"] s
 table th{font-size:14px!important;color:var(--text)!important;}
 .data-table tbody tr:nth-child(odd){background:var(--accent-dim);}.data-table th,.data-table td{border-bottom:0!important;}.data-table thead th{border-bottom:1px solid var(--border)!important;}
 .dmv-bars-head{text-transform:none;letter-spacing:0;}
+/* charts and selected buttons still need real navy */
+.dmv-bars,.dmv-legend,.dmv-seg,.famli-seg{--ink:#11233A;--ink-text:#F6F7F3;}
