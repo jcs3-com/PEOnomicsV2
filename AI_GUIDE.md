@@ -36,7 +36,7 @@ site in any chat. Read this file *first*, before touching anything.
 
 The homepage sets the look: `assets/css/home.css`, loaded last on `/`. Other pages load `assets/css/pages.css` after `plain.css`, added by `dress()` in `tools/site_chrome.py`, with one layout per kind of page: guide (navy header, side headings), data (full-width tables), tool (green workspace).
 - **`/survey` is a survey, not a template.** The owner rejected making other pages look like it. Lay out each page for its own job. Leave the survey as it is.
-- Palette: navy #11233A, green #1E6B52, off-white #F6F7F3/#FDFDFB, amber #C9962F, pale green #E2EDE7/#A9CDBD. Layered wave dividers (`.wv`). Yellow and pink were tried and rejected.
+- Palette: navy #11233A, green #1E6B52, off-white #F6F7F3/#FDFDFB, gold #D9A93B, steel purple #5E5B8A (waves only), pale green #E2EDE7/#A9CDBD. Layered wave dividers (`.wv`, drawn by `wave()` in `tools/site_chrome.py`; the owner loves these). Yellow and pink were tried and rejected.
 - Homepage type: Archivo (condensed headings), Nanum Pen Script only for the pen notes on the example invoice.
 - No italic headline fragments, no labels above headings, no all caps, no monospace, no pull quotes.
 - Write short, plain sentences to a business owner. No "not X but Y", no slogans, no dashes for drama.

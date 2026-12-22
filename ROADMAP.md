@@ -268,7 +268,7 @@ Not chat history. Not artifacts. When you finish or add work, update this file i
   (`site_chrome.py` + regen); homepage rates link → `/data/rates-2026.json` (served by the site); data library
   "open an issue" → contact page; Dataset JSON-LD `license` (pointed at the repo) removed. AI_GUIDE §0.1 updated.
 
-- **New homepage (2026-12-21, owner approved):** annotated example invoice, ranking chart, calculator, state costs, wave dividers in the June palette. Inner pages (not the survey) redesigned to match on branch `inner-pages`.
+- **New homepage (2026-12-21, owner approved):** annotated example invoice, ranking chart, calculator, state costs, wave dividers in the June palette. Inner pages (not the survey) redesigned to match and launched; steel purple and gold added to the waves.
 - **Plain redesign and rewrite of every page (2026-12-21):** see AI_GUIDE §0a. Unsourced claims removed from the pricing, payroll and in-house HR guides.
 - **Rankings, white paper, survey (2026-12-21):** `/peo-rankings` (29 IRS-certified PEOs, Form 5500 retention + late deposits),
   new `/methodology`, `/white-paper` (working paper 0.1), `/survey` → `POST /api/survey` → D1 `peonomics-survey` (binding `SURVEY_DB`,

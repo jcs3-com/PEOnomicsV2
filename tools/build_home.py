@@ -1,5 +1,6 @@
 """Fills the generated parts of index.html (ranking chart, state costs) from data/. Run after data changes."""
 import json,re,pathlib
+from site_chrome import WAVE_HEAD,WAVE_FOOT
 R=pathlib.Path(__file__).resolve().parent.parent
 rk=json.loads((R/'data/peo-rankings-2026.json').read_text()); st=json.loads((R/'data/rates-2026.json').read_text())['states']
 LO,HI=82,100
@@ -21,4 +22,6 @@ print(len(cells),'states')
 p=R/'index.html'; h=p.read_text()
 for n,v in(('ranking',chart),('states','<ul class="fs-grid">'+''.join(cells)+'</ul>')):
     h,c=re.subn(rf'(?s)(<!-- home:{n} -->).*?(<!-- /home:{n} -->)',lambda m:m[1]+v+m[2],h); assert c==1,n
+waves=iter((WAVE_HEAD,WAVE_FOOT))
+h,c=re.subn(r'(?s)<svg class="wv".*?</svg>',lambda m:next(waves),h); assert c==2
 p.write_text(h)
