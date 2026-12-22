@@ -41,6 +41,7 @@ The homepage sets the look: `assets/css/home.css`, loaded last on `/`. Other pag
 - No italic headline fragments, no labels above headings, no all caps, no monospace, no pull quotes.
 - Write short, plain sentences to a business owner. No "not X but Y", no slogans, no dashes for drama.
 - Every number needs a source or a label saying it's an estimate or an example.
+- Owner-approved statement (2026-12-21), in the footer and on /about: "PEOnomics is independent. No PEO owns it or pays for it."
 - **Design changes go to the owner as a preview first.** Push `main` only after he approves the look.
 - `tools/build_home.py` fills the homepage ranking chart and state costs. Run it after `data/` changes.
 
