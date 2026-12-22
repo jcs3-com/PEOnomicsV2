@@ -86,13 +86,18 @@ with sync_playwright() as p:
         check(pg.locator('label[for=state]').inner_text().startswith('State') and pg.locator('#labForm select').count() == 2, f'{name}: single geo selector')
         check(pg.locator('#currentTotal').inner_text() == '$346,665' and pg.locator('#delta').inner_text() == '+$48,000', f'{name}: default totals (2026 data: MD, 25 EEs, office) {pg.locator("#currentTotal").inner_text()}')
         check(pg.locator('h1').count() == 1, f'{name}: one h1 on home')
-        # ---- first screen: email box + slider lab, nothing else (2026-11-02) ----
+        # ---- first screen: headline + quote link; cost detail folded until asked for (2026-12-21) ----
+        cta = pg.locator('.fh .fb').bounding_box()
+        check(cta and cta['y'] + cta['height'] <= pg.viewport_size['height'], f'{name}: compare link on first screen')
+        check(not pg.locator('#resultRows').is_visible(), f'{name}: cost detail folded on load')
+        pg.click('.home-more'); pg.wait_for_timeout(300)
+        check(pg.locator('#resultRows').is_visible(), f'{name}: link opens cost detail')
         vh = pg.viewport_size['height']
         eb = pg.locator('#businessEmail').bounding_box()
-        check(eb and (name != 'desktop' or eb['y'] + eb['height'] <= vh), f'{name}: email box on page')
+        check(bool(eb), f'{name}: email box on page')
         if w >= 1000:
             db = pg.locator('#delta').bounding_box()
-            check(db and db['y'] + db['height'] <= vh, f'{name}: totals visible on first load (desktop)')
+            check(bool(db), f'{name}: totals on page (desktop)')
         check(pg.locator('#cost-lab input[type=range]').count() == 3 and pg.locator('#cost-lab .ledger').count() == 1, f'{name}: three sliders + totals in the first screen')
         pg.locator('#employeesRange').fill('10'); check(pg.input_value('#employees') == '10' and pg.locator('#delta').inner_text() == '+$19,200', f'{name}: employees slider drives the model')
         pg.fill('#employees', '600'); check(pg.input_value('#employeesRange') == '250' and pg.input_value('#employees') == '600', f'{name}: typed value beyond slider kept exactly')
@@ -129,7 +134,7 @@ with sync_playwright() as p:
         if not LIVE:
             # configured path: fake public key + server says available + stubbed Turnstile
             state['available'] = True
-            pg.goto(BASE + '/?cfg=1'); pg.wait_for_function("document.querySelectorAll('#state option').length>1")
+            pg.goto(BASE + '/?cfg=1#breakdown'); pg.wait_for_function("document.querySelectorAll('#state option').length>1")
             pg.wait_for_selector('#tsStub', timeout=10000)
             check(pg.locator('#emailReport').is_disabled(), f'{name}: disabled before verification')
             check('survey' in pg.locator('#emailNote').inner_text(), f'{name}: survey disclosure shown when live')

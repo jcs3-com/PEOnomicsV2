@@ -34,13 +34,15 @@ site in any chat. Read this file *first*, before touching anything.
 
 ## 0a. Style (owner direction, 2026-12-21) — overrides older style notes below
 
-`/survey` is the model page. `assets/css/plain.css` loads last and holds the look.
-- One typeface (Hanken Grotesk). Headings are 32/23/18px, upright, one color. No serif, italics or monospace.
-- No labels above headings, no all caps, no pull quotes, no dark panels. Figures sit in tables with pale green bars.
-- Headlines name the page ("Compare PEO quotes"). Never a slogan.
-- Write short, plain sentences to a business owner. No "not X but Y", no dashes for drama, no "structural", "leverage", "honest", "actually".
+The homepage sets the look: `assets/css/home.css`, loaded last on `/`. The other pages use `assets/css/plain.css` until they are redesigned.
+- **`/survey` is a survey, not a template.** The owner rejected making other pages look like it. Lay out each page for its own job. Leave the survey as it is.
+- Palette: navy #11233A, green #1E6B52, off-white #F6F7F3/#FDFDFB, amber #C9962F, pale green #E2EDE7/#A9CDBD. Layered wave dividers (`.wv`). Yellow and pink were tried and rejected.
+- Homepage type: Archivo (condensed headings), Nanum Pen Script only for the pen notes on the example invoice.
+- No italic headline fragments, no labels above headings, no all caps, no monospace, no pull quotes.
+- Write short, plain sentences to a business owner. No "not X but Y", no slogans, no dashes for drama.
 - Every number needs a source or a label saying it's an estimate or an example.
-- Say "cost calculator", "quote comparison tool" and "data library", not product names.
+- **Design changes go to the owner as a preview first.** Push `main` only after he approves the look.
+- `tools/build_home.py` fills the homepage ranking chart and state costs. Run it after `data/` changes.
 
 ## 1. What this site is
 
@@ -93,7 +95,7 @@ site in any chat. Read this file *first*, before touching anything.
 ## 2. File map
 
 ```
-index.html                      Homepage: email box + slider Cost Lab first screen; full breakdown below (#breakdown). REFERENCE IMPLEMENTATION.
+index.html                      Homepage: quote check + example invoice, ranking chart, calculator (#cost-lab), folded cost detail (#breakdown, #the-math), state costs.
 _redirects                      Cloudflare Pages redirects: /quote → /#cost-lab (301; the old quote.html stub is deleted).
 about.html contact.html         Org / contact pages.
 insights.html methodology.html  Editorial / methodology content.

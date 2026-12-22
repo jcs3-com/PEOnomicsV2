@@ -21,7 +21,7 @@ def nav(active=''):
         for href, label in NAV_LINKS)
     return f"""<nav class="nav">
   <div class="nav-inner">
-    <a href="/" class="nav-logo">PEOnomics</a>
+    <a href="/" class="nav-logo">PEO<span class="accent">nomics</span></a>
     <ul class="nav-links">
 {items}
       <li><a href="/#cost-lab" class="nav-cta">Cost calculator</a></li>
@@ -36,7 +36,7 @@ def nav(active=''):
 
 
 FOOTER = """<footer class="footer">
-  <div><span class="footer-brand">PEOnomics</span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
+  <div><span class="footer-brand">PEO<span class="accent">nomics</span></span><br>Free PEO cost comparison and research. Estimates are not quotes or advice.</div>
   <div>
     <a href="/#cost-lab">Cost calculator</a>
     <a href="/compare">Compare quotes</a>
