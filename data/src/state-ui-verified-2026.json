@@ -105,6 +105,28 @@
       "sourceName": "Ohio Department of Job and Family Services — 2026 Rate Details (new business 2.7%; new construction 5.7%; +0.15% fee)",
       "sourceUrl": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/ouio/uctax/2026RateDetails.pdf",
       "note": "Effective new-business rate 2.85%; new construction-business rate 5.85%."
+    },
+    "NV": {
+      "wageBase": 43700,
+      "baseRatePct": 2.95,
+      "surcharges": [],
+      "effective": "2026-01-01",
+      "lastReviewed": "2026-12-26",
+      "confidence": "high",
+      "sourceName": "Nevada DETR — UI Tax (taxable wage base $43,700 for 2026, $45,400 for 2027; new employers 2.95%)",
+      "sourceUrl": "https://detr.nv.gov/Page/UI_Tax",
+      "note": "Nevada's wage limit is $43,700 for 2026 and rises to $45,400 on January 1, 2027. The separate 0.05% Career Enhancement Program tax is not included."
+    },
+    "NH": {
+      "wageBase": 14000,
+      "baseRatePct": 1.7,
+      "surcharges": [],
+      "effective": "2026-01-01",
+      "lastReviewed": "2026-12-26",
+      "confidence": "med",
+      "sourceName": "New Hampshire Employment Security — new employers pay 2.7% less the quarter's trust fund reduction",
+      "sourceUrl": "https://nhes.nh.gov/services/employers/calendar-year-rate.htm",
+      "note": "New Hampshire's new-employer rate is 2.7% minus a trust fund reduction the state sets each quarter. The reduction was 1 point in 2026, so new employers paid 1.7%. U.S. DOL lists the 2.7% rate before the reduction. The rate can change any quarter."
     }
   }
 }

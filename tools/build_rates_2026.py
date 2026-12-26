@@ -82,7 +82,7 @@ for code, prev in sorted(old['states'].items()):
         st['sui_basis'] = 'state_agency'
         st['sui_note'] = v['note']
         st['sui_source'] = {'name': v['sourceName'], 'url': v['sourceUrl'], 'effective': v['effective'],
-                            'lastReviewed': ver['lastReviewed']}
+                            'lastReviewed': v.get('lastReviewed', ver['lastReviewed'])}
     else:
         st['sui_wage_base'] = d['wageBase']
         src = {'name': dol['source']['name'], 'url': dol['source']['url'],
@@ -136,7 +136,7 @@ out = {
             {'name': 'Social Security Administration — Contribution and benefit base', 'url': 'https://www.ssa.gov/OACT/COLA/cbb.html'},
             {'name': 'Federal Register 2026-00342 — FUTA credit reductions applicable for 2025', 'url': 'https://www.federalregister.gov/d/2026-00342'},
             {'name': dol['source']['name'], 'url': dol['source']['url']},
-            {'name': 'State workforce agencies (DC, MD, VA, CA, TX, FL, NY, OH) — see each state\'s sui_source', 'url': 'https://peonomics.com/data-library'},
+            {'name': 'State workforce agencies (DC, MD, VA, CA, TX, FL, NY, OH, NV, NH) — see each state\'s sui_source', 'url': 'https://peonomics.com/data-library'},
             {'name': orwc['source']['name'], 'url': orwc['source']['url']},
             {'name': qcew['source']['name'], 'url': qcew['source']['url']},
             {'name': meps['source']['name'], 'url': meps['source']['url']}
